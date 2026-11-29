@@ -21,6 +21,8 @@ relatedArticles: ["chatgpt-doesnt-know-my-company", "how-to-get-chatgpt-to-menti
 
 排名高不等於 AI 就會提你，兩件事各自有各自的評審標準。Google 排名看一整套演算法；AI 回答時看它當下抓到什麼資料、判斷這份資料夠不夠格拿來回答。
 
+愈來愈多人直接問 AI。ChatGPT、Perplexity、Google AI Overview 這類工具，打一句話就直接生成答案，不用像用 Google 那樣先看一排連結再自己點進去挑。這批工具就是 GEO 要顧的對象，用的人越多，GEO 要顧的範圍就越大。
+
 實務上兩邊做法重疊得多。內容寫清楚、結構化資料標對、開放 AI 爬蟲，這幾件事同時對 SEO 和 GEO 有幫助，怎麼設定寫在[另一題](/qa/what-is-llms-txt/)。差的那一塊是 GEO 目前沒有像 Search Console 那樣的官方工具可以核對成效。只能實際拿問題去問 AI，看它有沒有講到你、講得對不對。[這頁](/ai-check/) 就是拿來做這件事的。
 
 AI 給的答案會因為問法、時間點浮動，這也是站上不寫保證被 AI 推薦的原因。能做的是把內容持續寫清楚、把來源標明確，讓 AI 有東西可以引用。
