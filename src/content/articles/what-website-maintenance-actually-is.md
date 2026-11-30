@@ -97,4 +97,4 @@ relatedQa: ["why-no-hosting-maintenance-fee", "what-does-the-service-include", "
 
 另外，靜態網站的維護負擔低，是因為它不做會員、購物車、即時庫存那些功能。你的需求真的要那些，維護費就是合理的，不該省。
 
-現在繳的維護費涵蓋到哪一類，合約和網址一起丟過來，我看完跟你講。
+現在繳的維護費涵蓋到哪一類，把網址填進[網站健檢表單](/website-check/)，我看完跟你講。
