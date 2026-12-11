@@ -30,4 +30,6 @@ relatedArticles: ["why-annual-hosting-fee"]
 
 這裡省的是主機費。網站維護整體還包含哪些工作、哪些自己就能做，拆解在這裡：[網站維護到底在維護什麼](/articles/what-website-maintenance-actually-is/)。
 
+網站空間裡通常也內建了免費的加密憑證，到期前會自動換新，不是另一筆要額外買的錢。憑證在處理什麼、什麼情況才真的該付費，這篇拆解過：[網站顯示「不安全」，SSL 憑證要另外買嗎](/articles/ssl-certificate-cost/)。
+
 把現在的網站網址傳給我，我先幫你看看問題在哪裡。
