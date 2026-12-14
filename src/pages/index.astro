@@ -31,7 +31,11 @@ const detailed = new Set((await getCollection("cases")).map((e) => e.id));
       <p class="sub">
         把網站交給我，一次做好。之後你自己用聊天更新，不用再找廠商。
       </p>
-      <p style="margin: 0 0 2.25rem;"><Cta size="lg" /></p>
+      <div class="hero-check">
+        <p class="hero-check-title">先把現在的網址傳給我，我幫你看問題在哪。</p>
+        <p class="hero-check-note">不用先決定要不要重做，看完再說。</p>
+        <p style="margin: 0;"><Cta size="lg" cta="home-hero" label="傳網址，先幫我看" /></p>
+      </div>
       <p class="hero-pillars-lead">同一個網站，會替你做到這五件事：</p>
       <ul class="hero-acronym">
         {PILLARS.map((p) => (

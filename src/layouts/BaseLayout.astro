@@ -93,6 +93,11 @@ const gaId = import.meta.env.PUBLIC_GA_ID ?? SITE.gaId;
             var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
             if (!a) return;
             var href = a.getAttribute('href') || '';
+            // 健檢等站內入口：用 data-cta 分辨位置（不用 UTM，見 Cta.astro）
+            var cta = a.getAttribute('data-cta');
+            if (cta) {
+              gtag('event', 'cta_click', { link_content: cta, link_url: href, link_location: location.pathname });
+            }
             if (lineUrl && href.indexOf(lineUrl) === 0) {
               gtag('event', 'line_click', { link_location: location.pathname, link_text: (a.textContent || '').trim().slice(0, 60) });
             } else if (href.indexOf('mailto:') === 0) {

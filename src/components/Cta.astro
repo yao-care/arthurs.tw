@@ -1,15 +1,19 @@
 ---
 // 全站 CTA 按鈕的唯一元件。文案與落點來自 site.ts 的 CTA（單一來源）。
 // 用法：<Cta />（primary）、<Cta action="secondary" />、<Cta size="lg" />、<Cta class="header-cta" />
+// cta="<入口代號>"：輸出 data-cta，BaseLayout 的點擊事件 cta_click 以 link_content 帶出，
+// 用來分辨是哪個位置的入口。站內連結一律乾淨網址，不加 UTM（共用 GA4，UTM 會洗掉自然搜尋來源）。
 import { CTA } from "../lib/site";
 
 interface Props {
   action?: "primary" | "secondary";
   size?: "lg";
   class?: string;
+  cta?: string;
+  label?: string;
 }
-const { action = "primary", size, class: cls } = Astro.props;
+const { action = "primary", size, class: cls, cta, label } = Astro.props;
 const c = CTA[action];
 const variant = action === "primary" ? "btn-primary" : "btn-secondary";
 ---
-<a href={c.href} class:list={["btn", variant, size === "lg" && "btn-lg", cls]}>{c.label}</a>
+<a href={c.href} class:list={["btn", variant, size === "lg" && "btn-lg", cls]} data-cta={cta}>{label ?? c.label}</a>

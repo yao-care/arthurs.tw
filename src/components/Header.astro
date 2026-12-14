@@ -9,7 +9,7 @@ import Cta from "./Cta.astro";
     <nav class="nav-main" aria-label="主選單">
       {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
     </nav>
-    <Cta class="header-cta" />
+    <Cta class="header-cta" cta="header" />
     <label for="nav-toggle" class="nav-burger" aria-label="開關選單"><span></span><span></span><span></span></label>
   </div>
   <nav class="nav-mobile" aria-label="行動選單">
@@ -17,6 +17,6 @@ import Cta from "./Cta.astro";
   </nav>
 </header>
 <div class="mobile-cta">
-  <Cta />
-  <Cta action="secondary" />
+  <Cta cta="mobile-bar" />
+  <Cta action="secondary" cta="mobile-bar-secondary" />
 </div>
