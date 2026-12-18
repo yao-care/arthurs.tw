@@ -5,7 +5,7 @@ answer: "可以，而且我們鼓勵。這套建站做法我們完全公開，�
 order: 2
 updated: "2026-07-26"
 related: ["why-not-ai-website-builder", "can-beginners-use-ai", "is-consulting-required", "what-does-the-service-include", "why-no-hosting-maintenance-fee"]
-relatedArticles: ["no-marketing-staff-how-to-update", "what-i-do-when-numbers-dont-move"]
+relatedArticles: ["no-marketing-staff-how-to-update", "what-i-do-when-numbers-dont-move", "google-business-profile-setup"]
 ---
 
 ## 詳細說明
@@ -18,7 +18,7 @@ relatedArticles: ["no-marketing-staff-how-to-update", "what-i-do-when-numbers-do
 
 ## 實際情境
 
-你本身就會寫一點程式、用過 GitHub，也在用 ChatGPT 或 Claude。那你完全可以到「自己動手做」頁面下載 skill，自己把公司網站建起來、部署上線、接上 Google 工具。中間卡住了，再單獨找我幫忙也行。
+你本身就會寫一點程式、用過 GitHub，也在用 ChatGPT 或 Claude。那你完全可以到「自己動手做」頁面下載 skill，自己把公司網站建起來、部署上線、接上 Google 工具。有實體店面的話，Google 地圖上的商家檔案也是自己就能申請，不用錢，步驟看[Google 商家申請要不要錢](/articles/google-business-profile-setup/)。中間卡住了，再單獨找我幫忙也行。
 
 ## 限制與例外
 
