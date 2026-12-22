@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-design.mjs && node scripts/check-copy.mjs && astro build && node scripts/check-sitemap-noindex.mjs dist",
+    "build": "node scripts/check-design.mjs && node scripts/check-copy.mjs && astro build && node scripts/check-sitemap-noindex.mjs dist && node scripts/page-gate.mjs dist --site https://arthurs.tw",
     "preview": "astro preview",
     "check:design": "node scripts/check-design.mjs",
     "check:copy": "node scripts/check-copy.mjs"
