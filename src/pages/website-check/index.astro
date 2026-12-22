@@ -63,6 +63,29 @@ const selfChecks = [
   <section class="section">
     <div class="container">
       <div class="grid grid-2">
+        <div class="card">
+          <form id="check-form">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+            <h2 style="font-size: var(--text-lg); margin-top: 0;">填三格就能送出</h2>
+            <p class="muted" style="margin: 0.35rem 0 1rem;">有網站的話，把網址一起貼上來；還沒有網站也可以先問。</p>
+            <div class="field"><label for="url">現有網站網址（還沒有可不填）</label><input id="url" name="現有網站網址" placeholder="https://" inputmode="url" autocomplete="url" autocapitalize="none" /></div>
+            <div class="field"><label for="company">公司名稱</label><input id="company" name="公司名稱" autocomplete="organization" required /></div>
+            <div class="field"><label for="contact">聯絡人</label><input id="contact" name="聯絡人" autocomplete="name" required /></div>
+            <div class="field"><label for="phone">聯絡方式（電話或 Email）</label><input id="phone" name="聯絡方式" required /></div>
+            <details style="margin-bottom: 1rem;">
+              <summary style="cursor: pointer; padding: 0.5rem 0;">想多說一點再打開（可不填）</summary>
+              <div class="field" style="margin-top: 0.75rem;"><label for="problem">最想解決的問題</label><textarea id="problem" name="最想解決的問題"></textarea></div>
+              <div class="field"><label for="industry">公司產業</label><input id="industry" name="公司產業" /></div>
+              <div class="field">
+                <label for="ai">是否已有 ChatGPT 或其他 AI 訂閱</label>
+                <select id="ai" name="是否已有AI訂閱"><option value="">請選擇</option><option>已有</option><option>沒有</option><option>不確定</option></select>
+              </div>
+              <div class="field"><label for="note">其他補充</label><textarea id="note" name="其他補充"></textarea></div>
+            </details>
+            <button id="submit-btn" type="submit" class="btn btn-primary" style="width: 100%;">送出網站網址</button>
+            <p id="form-note" class="fs-xs muted" role="status" style="margin-top: 0.75rem;"></p>
+          </form>
+        </div>
         <div>
           <h2 style="font-size: var(--text-lg);">我們會先看這幾件事</h2>
           <ul class="check-list" style="margin-top: 1rem;">{checks.map((c) => <li>{c}</li>)}</ul>
@@ -77,24 +100,6 @@ const selfChecks = [
               {SITE.email && <a href={`mailto:${SITE.email}`} class="btn btn-secondary">寄 Email</a>}
             </p>
           </div>
-        </div>
-        <div class="card">
-          <form id="check-form">
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
-            <div class="field"><label for="company">公司名稱</label><input id="company" name="公司名稱" required /></div>
-            <div class="field"><label for="contact">聯絡人</label><input id="contact" name="聯絡人" required /></div>
-            <div class="field"><label for="phone">聯絡方式（電話或 Email）</label><input id="phone" name="聯絡方式" required /></div>
-            <div class="field"><label for="url">現有網站網址</label><input id="url" name="現有網站網址" placeholder="https://" /></div>
-            <div class="field"><label for="industry">公司產業</label><input id="industry" name="公司產業" /></div>
-            <div class="field"><label for="problem">最想解決的問題</label><textarea id="problem" name="最想解決的問題"></textarea></div>
-            <div class="field">
-              <label for="ai">是否已有 ChatGPT 或其他 AI 訂閱</label>
-              <select id="ai" name="是否已有AI訂閱"><option value="">請選擇</option><option>已有</option><option>沒有</option><option>不確定</option></select>
-            </div>
-            <div class="field"><label for="note">其他補充</label><textarea id="note" name="其他補充"></textarea></div>
-            <button id="submit-btn" type="submit" class="btn btn-primary" style="width: 100%;">送出網站網址</button>
-            <p id="form-note" class="fs-xs muted" style="margin-top: 0.75rem;"></p>
-          </form>
         </div>
       </div>
     </div>
