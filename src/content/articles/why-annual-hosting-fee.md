@@ -45,6 +45,8 @@ relatedQa: ["why-no-hosting-maintenance-fee", "who-owns-the-website", "how-much-
 - 如果你要用 AI 繼續幫你更新內容，會有 AI 的訂閱費
 - 這兩筆跟主機維護費不一樣。你不是在租廠商的機器，是在養自己的東西
 
+主機費只是維護費帳單裡的一部分。整張帳單實際買到哪些工作、哪些自己就能做，拆解在這篇：[網站維護到底在維護什麼](/articles/what-website-maintenance-actually-is/)。
+
 ## 實際情境
 
 每年繳主機維護費繳了很多年，某年想試試看不繳。
