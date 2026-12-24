@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Cta from "../../components/Cta.astro";
+import PageHead from "../../components/PageHead.astro";
+import Closing from "../../components/Closing.astro";
+import Screen from "../../components/Screen.astro";
 import { PLAN, OWNERSHIP } from "../../lib/site";
 // 這頁刻意不再重述三步驟流程（首頁與 /service/ 已有，重複會讓 Google 把這頁當近似重複頁
 // 而遲遲不收錄；2026-07-30 實測本頁卡在 Discovered - currently not indexed）。
@@ -29,113 +31,95 @@ const schemas = [
 ];
 ---
 <BaseLayout title="方案與費用" description="一次性顧問服務：我用 AI 幫你把網站建好、交接、帶你上手。含文案圖片整理、自有網域綁定、Google Search Console 與 Analytics 設定與完整交接表。沒有月費、不綁約，網域與 AI 訂閱另計。人在台中，中部可以約見面。" schemas={schemas}>
-  <section class="page-head">
-    <div class="container">
-      <p class="breadcrumb"><a href="/">首頁</a> ／ 方案與費用</p>
-      <h1>一次性顧問服務，一次帶你上手。</h1>
-      <p class="lede">我幫你把網站建好、交接、帶你上手，之後你自己用聊天更新。網站是你的，沒有月費、不綁約。</p>
-      <p class="fs-sm muted" style="margin-top: 0.75rem;">多少錢直接問我：加 LINE 或來信，講一下你現在的狀況，我聽完當場跟你講金額。這頁沒掛固定數字，<a href="/qa/how-much-does-it-cost/">原因寫在這裡</a>。</p>
+  <PageHead>
+    <Fragment slot="crumbs"><a href="/">首頁</a> ／ 方案與費用</Fragment>
+    <h1>一次性顧問服務，一次帶你上手。</h1>
+    <div slot="side">
+      <p>我幫你把網站建好、交接、帶你上手，之後你自己用聊天更新。網站是你的，沒有月費、不綁約。</p>
+      <p class="head-note">多少錢直接問我：加 LINE 或來信，講一下你現在的狀況，我聽完當場跟你講金額。這頁沒掛固定數字，<a class="txt-link" href="/qa/how-much-does-it-cost/">原因寫在這裡</a>。</p>
     </div>
-  </section>
-  <section class="section">
-    <div class="container">
-      <div class="grid grid-2">
-        <div class="card">
-          <h3>這個顧問服務幫你搞定的事</h3>
-          <ul class="check-list" style="margin-top: 0.75rem;">{PLAN.includes.map((x) => <li>{x}</li>)}</ul>
-        </div>
-        <div class="stack" style="display: grid; gap: 1.5rem;">
-          <div class="card">
-            <h3>你需要提供</h3>
-            <ul class="check-list" style="margin-top: 0.75rem;">{PLAN.provide.map((x) => <li>{x}</li>)}</ul>
-          </div>
-          <div class="card">
-            <h3>這些另外自備</h3>
-            <ul class="x-list" style="margin-top: 0.75rem;">{PLAN.extra.map((x) => <li>{x}</li>)}</ul>
-          </div>
-        </div>
+  </PageHead>
+
+  <section class="band">
+    <div class="wide scope">
+      <div>
+        <h2><span class="nb">這個顧問服務</span><span class="nb">幫你搞定的事</span></h2>
+        <ol class="scope-list">{PLAN.includes.map((x) => <li>{x}</li>)}</ol>
       </div>
-    </div>
-  </section>
-  <section class="section section-soft">
-    <div class="container">
-      <div class="grid grid-2">
-        <div class="card">
-          <h3>適用範圍</h3>
-          <ul class="pill-list" style="margin-top: 0.75rem;">{PLAN.fits.map((x) => <li>{x}</li>)}</ul>
-        </div>
-        <div class="card">
-          <h3>不包含或需另外評估</h3>
-          <ul class="x-list" style="margin-top: 0.75rem;">{PLAN.notFits.map((x) => <li>{x}</li>)}</ul>
-          <p class="fs-xs muted" style="margin-top: 0.75rem;">這些要另外接系統，之後也要有人顧，我會單獨跟你估。</p>
-        </div>
+      <div class="scope-side">
+        <h3>你需要提供</h3>
+        <ul>{PLAN.provide.map((x) => <li>{x}</li>)}</ul>
+        <h3>這些另外自備</h3>
+        <ul>{PLAN.extra.map((x) => <li>{x}</li>)}</ul>
       </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container">
-      <span class="eyebrow">金額怎麼來的</span>
-      <h2 class="section-title">同樣一筆顧問服務，三件事會讓金額不一樣。</h2>
-      <div class="grid grid-3" style="margin-top: 1.5rem;">
-        {factors.map((f) => (
-          <div class="card"><h3>{f.title}</h3><p class="muted">{f.desc}</p></div>
-        ))}
-      </div>
-      <p class="fs-sm muted" style="margin-top: 1.25rem;">
-        這就是這頁不掛一個固定數字的原因。你講一下現在的狀況，我聽完當場給你金額，那個金額就是最後的金額，不會做到一半再加。時間也一樣，看資料齊不齊、回訊息快不快，談的時候我照你的狀況給一個範圍。整個流程怎麼走，寫在<a href="/service/">服務方式</a>。還沒確定是要修還是重做，可以先看<a href="/articles/repair-or-rebuild-website/">這篇判斷準則</a>。問幾家會拿到幾種價錢也很正常，差在哪裡整理在<a href="/articles/why-website-quotes-vary-so-much/">這篇</a>。
-      </p>
     </div>
   </section>
 
-  <section class="section section-soft">
-    <div class="container">
-      <div class="grid grid-2">
-        <div class="card">
-          <h3>結束的時候，你手上會有這些</h3>
-          <ul class="check-list" style="margin-top: 0.75rem;">{deliverables.map((x) => <li>{x}</li>)}</ul>
-          <p class="fs-sm muted" style="margin-top: 0.75rem;">這些是你的資產，不是借你用的。想換人接手，把交接表給對方就好。網域是什麼、為什麼要登記在自己名下，<a href="/articles/what-is-a-domain-and-who-should-own-it/">這篇說明更完整</a>。</p>
-        </div>
-        <div class="card">
-          <h3>這幾種情況，我會建議你先不要做</h3>
-          <div class="stack" style="display: grid; gap: 1rem; margin-top: 0.75rem;">
-            {notNow.map((n) => (
-              <div>
-                <p style="margin: 0;"><strong>{n.title}</strong></p>
-                <p class="fs-sm muted" style="margin: 0.25rem 0 0;">{n.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+  <section class="band section-deep">
+    <div class="wide fit">
+      <h2>適用範圍</h2>
+      <p class="fit-yes hf">{PLAN.fits.map((x) => <span>{x}</span>)}</p>
+      <div>
+        <h3>不包含或需另外評估</h3>
+        <p>{PLAN.notFits.join("、")}。這些要另外接系統，之後也要有人顧，我會單獨跟你估。</p>
       </div>
     </div>
   </section>
-  <section class="section">
-    <div class="container">
-      <div class="grid grid-2">
-        <div class="card">
-          <h3>中部可以約見面</h3>
-          <p class="muted" style="margin-top: 0.5rem;">我人在台中。台中、彰化、南投、苗栗想當面談就約時間，其他縣市走線上。見不見面不影響做出來的東西，也不影響費用。服務範圍和在地案例在<a href="/taichung/">台中與中部</a>這一頁，其他縣市怎麼配合在<a href="/qa/which-areas-do-you-serve/">你只做台中嗎</a>這一題。</p>
-        </div>
-        <div class="card">
-          <h3>關於費用，最常被問的幾題</h3>
-          <ul class="footer-links" style="margin-top: 0.75rem;">
-            <li><a href="/qa/how-much-does-it-cost/">為什麼這頁不寫金額？</a></li>
-            <li><a href="/qa/what-does-the-service-include/">這筆費用到底包含什麼？</a></li>
-            <li><a href="/qa/why-no-hosting-maintenance-fee/">為什麼不收主機維護費？</a></li>
-            <li><a href="/qa/what-functions-are-not-included/">哪些功能不包含？</a></li>
-            <li><a href="/qa/is-consulting-required/">之後一定要繼續付顧問費嗎？</a></li>
-          </ul>
-        </div>
+
+  <section class="band">
+    <div class="wide">
+      <h2 class="narrow"><span class="nb">同樣一筆顧問服務，</span><span class="nb">三件事會讓金額不一樣。</span></h2>
+      <div class="cols cols-3">
+        {factors.map((f) => <div><h3>{f.title}</h3><p>{f.desc}</p></div>)}
+      </div>
+      <div class="pair after-cols">
+        <p>這就是這頁不掛一個固定數字的原因。你講一下現在的狀況，我聽完當場給你金額，那個金額就是最後的金額，不會做到一半再加。時間也一樣，看資料齊不齊、回訊息快不快，談的時候我照你的狀況給一個範圍。</p>
+        <p>整個流程怎麼走，寫在<a class="txt-link" href="/service/">服務方式</a>。還沒確定是要修還是重做，可以先看<a class="txt-link" href="/articles/repair-or-rebuild-website/">這篇判斷準則</a>。問幾家會拿到幾種價錢也很正常，差在哪裡整理在<a class="txt-link" href="/articles/why-website-quotes-vary-so-much/">這篇</a>。</p>
       </div>
     </div>
   </section>
-  <section class="section section-deep">
-    <div class="container text-center">
-      <h2 class="section-title mx-auto">網站做好後，完整屬於你。</h2>
-      <ul class="pill-list" style="justify-content: center; margin-top: 1rem;">
-        {OWNERSHIP.map((o) => <li style="background: var(--color-white-a12); border-color: var(--color-white-a20); color: var(--color-text-on-dark);">{o}</li>)}
-      </ul>
-      <p style="margin-top: 1.75rem;"><Cta size="lg" /></p>
+
+  <section class="band section-soft">
+    <div class="wide handover">
+      <a href="/cases/crin-healthcare/">
+        <Screen name="crin-t" />
+        <Screen name="crin-m" />
+        <span>國際醫療減碳協會，現在線上的平板與手機版面</span>
+      </a>
+      <div>
+        <h2><span class="nb">結束的時候，</span><span class="nb">你手上會有這些</span></h2>
+        <ul class="rows">{deliverables.map((x) => <li>{x}</li>)}</ul>
+        <p class="after-rows">{OWNERSHIP.slice(0, 3).join("，")}，不是借你用的。想換人接手，把交接表給對方就好。網域是什麼、為什麼要登記在自己名下，<a class="txt-link" href="/articles/what-is-a-domain-and-who-should-own-it/">這篇說明更完整</a>。</p>
+      </div>
     </div>
   </section>
+
+  <section class="band">
+    <div class="wide notnow">
+      <h2><span class="nb">這幾種情況，</span><span class="nb">我會建議你</span><span class="nb">先不要做</span></h2>
+      <div class="rows">
+        {notNow.map((n) => <div><h3>{n.title}</h3><p>{n.desc}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band section-light">
+    <div class="wide next">
+      <div>
+        <h2><span class="nb">關於費用，</span><span class="nb">最常被問的幾題</span></h2>
+        <ul>
+          <li><a href="/qa/how-much-does-it-cost/">為什麼這頁不寫金額？</a></li>
+          <li><a href="/qa/what-does-the-service-include/">這筆費用到底包含什麼？</a></li>
+          <li><a href="/qa/why-no-hosting-maintenance-fee/">為什麼不收主機維護費？</a></li>
+          <li><a href="/qa/what-functions-are-not-included/">哪些功能不包含？</a></li>
+          <li><a href="/qa/is-consulting-required/">之後一定要繼續付顧問費嗎？</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>中部可以約見面</h2>
+        <p>我人在台中。台中、彰化、南投、苗栗想當面談就約時間，其他縣市走線上。見不見面不影響做出來的東西，也不影響費用。服務範圍和在地案例在<a class="txt-link" href="/taichung/">台中與中部</a>這一頁，其他縣市怎麼配合在<a class="txt-link" href="/qa/which-areas-do-you-serve/">你只做台中嗎</a>這一題。</p>
+      </div>
+    </div>
+  </section>
+  <Closing cta="pricing" />
 </BaseLayout>

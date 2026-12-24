@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Cta from "../../components/Cta.astro";
+import Phrases from "../../components/Phrases.astro";
+import PageHead from "../../components/PageHead.astro";
+import Closing from "../../components/Closing.astro";
 import { getCollection, render } from "astro:content";
 import { breadcrumbSchema, articleSchema } from "../../lib/seo";
 
@@ -9,9 +11,10 @@ export async function getStaticPaths() {
   return articles.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 const d = entry.data;
 const path = `/articles/${entry.id}/`;
+const toc = headings.filter((h) => h.depth === 2);
 
 const meta = [
   ["內容產生原因", d.reason],
@@ -39,43 +42,51 @@ const schemas = [
 ];
 ---
 <BaseLayout title={d.title} description={d.summary} schemas={schemas} ogType="article">
-  <section class="page-head">
-    <div class="container prose">
-      <p class="breadcrumb"><a href="/">首頁</a> ／ <a href="/articles/">最新文章</a> ／ {d.category}</p>
-      <h1>{d.title}</h1>
-      <p class="fs-xs muted" style="margin-top: 0.75rem;">
-        {d.created && <>發布：{d.created}</>}{d.updated && <>最近更新：{d.updated}</>}
-      </p>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container prose stack">
-      <Content />
-      {meta.length > 0 && (
-        <div class="card" style="margin-top: 2rem;">
-          <h2 style="font-size: var(--text-lg); margin-top: 0;">這篇文章怎麼來的</h2>
-          <dl class="deflist" style="margin-top: 0.75rem;">
-            {meta.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
-          </dl>
-        </div>
+  <PageHead stack>
+    <Fragment slot="crumbs"><a href="/">首頁</a> ／ <a href="/articles/">最新文章</a> ／ {d.category}</Fragment>
+    <h1><Phrases text={d.title} /></h1>
+    <p slot="side" class="head-date">
+      {d.created && <span>發布：{d.created}</span>}{d.updated && <span>最近更新：{d.updated}</span>}
+    </p>
+  </PageHead>
+  <div class="wide reading">
+    <aside class="reading-side">
+      {toc.length > 1 && (
+        <nav aria-label="本文段落">
+          <p>本文段落</p>
+          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </nav>
       )}
-      {related.length > 0 && (
-        <div style="margin-top: 2rem;">
-          <h2 style="font-size: var(--text-lg);">延伸閱讀</h2>
-          <ul class="footer-links" style="margin-top: 0.75rem;">
-            {related.map((a) => <li><a href={`/articles/${a!.id}/`}>{a!.data.title}</a></li>)}
-          </ul>
-        </div>
-      )}
-      {relatedQa.length > 0 && (
-        <div style="margin-top: 2rem;">
-          <h2 style="font-size: var(--text-lg);">相關常見問題</h2>
-          <ul class="footer-links" style="margin-top: 0.75rem;">
-            {relatedQa.map((q) => <li><a href={`/qa/${q!.id}/`}>{q!.data.question}</a></li>)}
-          </ul>
-        </div>
-      )}
-      <p style="margin-top: 2rem;"><Cta /></p>
-    </div>
-  </section>
+    </aside>
+    <article class="prose"><Content /></article>
+  </div>
+  {meta.length > 0 && (
+    <section class="band section-light">
+      <div class="wide origin">
+        <h2>這篇文章怎麼來的</h2>
+        <dl class="deflist">
+          {meta.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+        </dl>
+      </div>
+    </section>
+  )}
+  {(related.length > 0 || relatedQa.length > 0) && (
+    <section class="band">
+      <div class="wide next">
+        {related.length > 0 && (
+          <div>
+            <h2>延伸閱讀</h2>
+            <ul>{related.map((a) => <li><a href={`/articles/${a!.id}/`}>{a!.data.title}</a></li>)}</ul>
+          </div>
+        )}
+        {relatedQa.length > 0 && (
+          <div>
+            <h2>相關常見問題</h2>
+            <ul>{relatedQa.map((q) => <li><a href={`/qa/${q!.id}/`}>{q!.data.question}</a></li>)}</ul>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+  <Closing cta="article" />
 </BaseLayout>

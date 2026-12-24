@@ -1,0 +1,185 @@
+/* 首頁各段的構圖。手機為底稿，768 與 1024 往上加欄。 */
+.steps h3 { font-size: var(--text-lg); }
+
+/* 1. 第一屏 */
+.opening h1 { font-size: var(--text-hero); line-height: 1.24; margin: 1.1rem 0 0; }
+.opening-row > p { margin: 0.7rem 0 1rem; line-height: 1.6; }
+/* 手機第一屏只留必要的字，說明在頁尾那一列網址欄還有一次 */
+.opening-note, .works .work-local { display: none; }
+.opening-note { font-size: var(--text-xs); line-height: 1.6; color: var(--color-ink-soft); margin: 0.6rem 0 0; }
+.opening-row { padding-bottom: 2.3rem; }
+
+/* 2. 案例 */
+.works { padding-bottom: clamp(2.5rem, 5vw, 4.5rem); overflow: hidden; }
+.works-head { display: grid; gap: 0.25rem; margin-bottom: 1.75rem; }
+.works-head .btn { justify-self: start; }
+.work { display: block; color: var(--color-text); }
+.work:hover { color: var(--color-text); text-decoration: none; }
+.work .screen { transition: border-color 0.2s; }
+.work:hover .screen { border-color: var(--color-primary); }
+.work:hover strong { box-shadow: inset 0 -2px 0 var(--color-accent); }
+.work-text { display: block; margin-top: 0.8rem; line-height: 1.6; }
+.work-text strong { font-size: var(--text-lg); font-weight: 800; line-height: 1.3; }
+.work-text small { display: block; color: var(--color-ink-soft); margin: 0.1rem 0 0.35rem; }
+.work-text > span { display: block; max-width: 24em; }
+.work-lead .screen { margin-inline: calc(-1 * var(--gut)); border-inline: 0; }
+.work-local { display: grid; grid-template-columns: 10.5rem 1fr; gap: 1rem; align-items: end; margin-top: 2.25rem; }
+.work-deity { margin-top: 2.25rem; }
+.work-deity .screen { margin-left: 2.5rem; margin-right: calc(-1 * var(--gut)); }
+.work-deity .screen img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.rail-wrap { margin-top: 3rem; }
+.case-rail {
+  display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+  padding-inline: var(--bleed); scroll-padding-inline: var(--bleed);
+}
+.case-rail::-webkit-scrollbar { display: none; }
+.rail-item { flex: 0 0 15rem; scroll-snap-align: start; }
+.rail-item .screen img { aspect-ratio: auto; height: 15.5rem; object-fit: cover; object-position: top left; }
+.rail-item.rail-wide { flex-basis: 20rem; }
+.rail-more { flex: 0 0 17rem; display: grid; align-content: start; gap: 1rem; }
+.rail-more .work { border-top: 2px solid var(--color-primary-dark); }
+/* 觸控裝置直接用手滑，按鈕只給滑鼠 */
+.rail-ctl { display: none; gap: 0.5rem; margin-top: 1.25rem; }
+@media (hover: hover) and (min-width: 768px) { .rail-ctl:not([hidden]) { display: flex; } }
+.rail-ctl button {
+  font: inherit; width: 3.2rem; height: 3rem; border: 0; cursor: pointer;
+  background: var(--color-primary-dark); color: var(--color-white);
+}
+.rail-ctl button:disabled { background: var(--color-bg-soft); color: var(--color-ink-soft); cursor: default; }
+
+/* 3. 現況 */
+.pains { display: grid; gap: 1.5rem; }
+.pains h2 { margin-bottom: 1.25rem; }
+.pains-photo { margin: 0; }
+.pains-photo img { border: 0; border-radius: 0; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 80%; }
+
+/* 4. 聊天 */
+.chat { display: grid; gap: 2rem; }
+.chat-text p { margin: 0.8rem 0 1.25rem; max-width: 26em; }
+.chat-text .chat-links { margin: 1.25rem 0 0; }
+.chat-shot { margin: 0; }
+.chat-shot .screen { margin-right: calc(-1 * var(--gut)); border-right: 0; }
+.chat-shot img { border: 0; border-radius: 0; }
+.chat-shot figcaption { color: var(--color-text-on-dark); line-height: 1.6; }
+
+/* 5. 三步驟 */
+/* 電腦與手機畫面並排、底部對齊，不疊、不打陰影 */
+.trio { display: grid; grid-template-columns: minmax(0, 1fr) 8.5rem; gap: 0.6rem; align-items: end; margin: 1.2rem calc(-1 * var(--gut)) 0; }
+.trio .screen-t { display: none; }
+.trio .screen-d img { aspect-ratio: 1; object-fit: cover; object-position: 12% top; }
+.trio .screen-m img { aspect-ratio: 390 / 700; }
+.trio-note { margin: 1rem 0 2rem; line-height: 1.65; max-width: 42em; }
+.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+.steps li { counter-increment: s; margin: 0; }
+.steps h3::before { content: counter(s) ". "; color: var(--color-accent-dark); }
+.steps p { margin: 0.35rem 0 0; color: var(--color-ink-soft); line-height: 1.7; }
+
+/* 6. 三件事 */
+.does { display: grid; gap: 1.75rem; }
+.does-list { margin-top: 1.25rem; }
+.does-list > div { border-top: 1px solid var(--color-line); padding-block: 1rem; }
+.does-list h3 { font-size: var(--text-lg); }
+.does-list p { margin: 0.35rem 0 0; line-height: 1.7; color: var(--color-ink-soft); max-width: 30em; }
+.does-log { display: block; color: var(--color-ink-soft); font-size: var(--text-xs); line-height: 1.6; }
+.does-log:hover { text-decoration: none; color: var(--color-primary); }
+.does-log .screen { margin-bottom: 0.6rem; }
+.does-log img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+
+/* 7. 服務內容 */
+.plan { display: grid; gap: 2rem; }
+.plan-head p { margin: 0.9rem 0 0; line-height: 1.7; }
+.plan-body h3 { font-size: var(--text-base); color: var(--color-accent-dark); margin-top: 1.5rem; }
+.plan-body h3:first-child { margin-top: 0; }
+.plan-body p { margin: 0.25rem 0 0; line-height: 1.7; }
+/* 手機排成一段連續文字，768 起才拆成清單，免得十項佔掉一整個畫面 */
+.plan-list { list-style: none; margin: 0.25rem 0 0; padding: 0; line-height: 1.7; }
+.plan-list li { display: inline; margin: 0; }
+.plan-list li:not(:last-child)::after { content: "、"; }
+.plan-list li:last-child::after { content: "。"; }
+
+
+/* 所有權 */
+.own { overflow: hidden; }
+.own-list { list-style: none; margin: 1.1rem 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.2rem 1rem; }
+.own-list li { margin: 0; font-weight: 700; line-height: 1.5; color: var(--color-white); }
+.own p { margin: 0; line-height: 1.7; }
+.own-hosts {
+  margin-top: 1.6rem; padding-inline: var(--gut);
+  font-size: var(--text-sm); line-height: 1.4; color: var(--color-white); display: flex; flex-wrap: wrap; column-gap: 0.7em;
+}
+
+/* 8. 常見問題 */
+.qa { display: grid; gap: 1.25rem; }
+.qa-note { margin: 1rem 0 0; line-height: 1.7; }
+
+/* 9. 收尾 */
+.closing { background: var(--color-white); }
+.closing-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.closing p { margin: 0; line-height: 1.6; }
+.closing .closing-note { margin-top: 0.75rem; }
+
+@media (min-width: 768px) {
+  .opening-note { display: block; }
+  .works .work-local { display: grid; }
+  .works-head { grid-template-columns: 1fr auto; align-items: end; }
+  .work-local { grid-template-columns: 17rem 1fr; gap: 2rem; }
+  .rail-item { flex-basis: 16rem; }
+  .pains { grid-template-columns: 1fr 28.5rem; gap: 2.5rem; }
+  .pains-photo img { aspect-ratio: 1000 / 1219; object-position: center; }
+  .trio { grid-template-columns: 1fr 15rem; gap: 1.25rem; margin: 2.25rem 0 0; }
+  .trio .screen-d img { aspect-ratio: 16 / 13; }
+  .steps { grid-template-columns: 3fr 5fr 5fr; gap: 2.5rem; }
+  .plan-list { columns: 2; column-gap: 2.5rem; margin-top: 0.4rem; line-height: 1.5; }
+  .plan-list li { display: block; break-inside: avoid; padding-block: 0.5rem; border-bottom: 1px solid var(--color-line); }
+  .plan-list li:not(:last-child)::after, .plan-list li:last-child::after { content: none; }
+  .closing-text { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .closing .closing-note { margin: 0; }
+}
+
+@media (min-width: 1024px) {
+
+  .works > .wide { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 2rem; }
+  .works-head { grid-column: 1 / -1; margin-bottom: 3rem; }
+  .work-lead { grid-column: 1 / -1; display: grid; grid-template-columns: 8.6fr 3.4fr; gap: 2rem; align-items: end; }
+  .work-lead .screen { margin-inline: calc(-1 * var(--bleed)) 0; }
+  .works .work-local { grid-column: 2 / 5; display: block; margin-top: 5rem; }
+  .work-deity { grid-column: 6 / -1; margin-top: 9rem; }
+  .work-deity .screen { margin-inline: 0; }
+  .rail-wrap { margin-top: 5rem; }
+  .case-rail { gap: 2rem; }
+  .rail-item { flex-basis: 18rem; }
+  .rail-item .screen img { height: 23rem; }
+  .rail-item.rail-wide { flex-basis: 34rem; }
+  .rail-more { flex-basis: 20rem; gap: 2.5rem; }
+
+  .pains { grid-template-columns: 5fr 7fr; gap: 5rem; }
+  .chat { grid-template-columns: 5fr 7fr; gap: 5rem; align-items: center; }
+  .chat-shot .screen { margin-right: calc(-1 * var(--bleed)); }
+
+  .trio { grid-template-columns: 8fr 3.4fr 2fr; gap: 1.5rem; }
+  .trio .screen-t { display: block; }
+  .trio .screen-d img { aspect-ratio: 16 / 10; }
+  .trio .screen-m img { aspect-ratio: 390 / 760; }
+  .trio-note { margin-bottom: 3rem; }
+
+  .does { grid-template-columns: 7fr 5fr; gap: 6rem; align-items: center; }
+  .does-list { margin-top: 2.25rem; }
+  .does-list > div { display: grid; grid-template-columns: 2fr 3fr; gap: 2rem; padding-block: 1.6rem; }
+  .does-list p { margin: 0; }
+  .does-log img { aspect-ratio: 1100 / 1085; }
+  .opening h1 { margin-top: 1.6rem; line-height: 1.16; }
+  .opening-row { display: grid; grid-template-columns: 6fr 6fr; gap: 4rem; align-items: start; padding: 1.4rem 0 3rem; }
+  .opening-row > p { margin: 0; font-size: var(--text-lg); max-width: 22em; }
+  .own .wide { display: grid; grid-template-columns: 7fr 5fr; column-gap: 5rem; align-items: end; }
+  .own-list { grid-row: 1 / 3; grid-column: 2; margin: 0; font-size: var(--text-lg); gap: 0.6rem 2rem; }
+  .own p { margin-top: 1rem; }
+  .own-hosts { font-size: var(--text-3xl); line-height: 1.18; margin-top: 3.5rem; padding-inline: var(--bleed); column-gap: 0.6em; }
+  .plan { grid-template-columns: 5fr 7fr; gap: 3.5rem 5rem; }
+
+  .qa { grid-template-columns: 4fr 8fr; gap: 5rem; }
+  .qa-head { position: sticky; top: 7rem; align-self: start; }
+  .closing h2 { font-size: var(--text-3xl); }
+  .closing-grid { gap: 2rem; }
+  .closing form.urlbar input { font-size: var(--text-2xl); padding: 0.55em 0.6em; }
+  .closing form.urlbar .btn { font-size: var(--text-lg); padding-inline: 2.5rem; }
+}

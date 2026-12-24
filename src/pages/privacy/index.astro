@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHead from "../../components/PageHead.astro";
 import { SITE, LEGAL } from "../../lib/site";
 import { breadcrumbSchema } from "../../lib/seo";
 const schemas = [breadcrumbSchema([{ name: "首頁", path: "/" }, { name: "隱私權政策", path: "/privacy/" }])];
@@ -10,15 +11,19 @@ const others = LEGAL.pages.filter((p) => p.href !== "/privacy/");
   description="arthurs.tw 收哪些資料、用在哪裡、哪些外部服務會看到，以及你想查詢、更正或刪除時該找誰。白話寫，不繞法律術語。"
   schemas={schemas}
 >
-  <section class="page-head">
-    <div class="container prose">
-      <p class="breadcrumb"><a href="/">首頁</a> ／ 隱私權政策</p>
-      <h1>隱私權政策</h1>
-    </div>
-  </section>
+  <PageHead>
+    <Fragment slot="crumbs"><a href="/">首頁</a> ／ 隱私權政策</Fragment>
+    <h1>隱私權政策</h1>
+  </PageHead>
 
-  <section class="section">
-    <div class="container prose legal">
+  <div class="wide reading">
+    <aside class="reading-side">
+      <p>本版生效日期：{LEGAL.updated}。</p>
+      <ul>
+        {others.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+      </ul>
+    </aside>
+    <article class="prose legal">
       <p>這頁說明 {SITE.domain} 收哪些資料、用在哪裡。哪些外部服務會看到，也一起列出來。你想查詢、更正或刪除，方法寫在後面。</p>
 
       <h2>我們是誰</h2>
@@ -80,12 +85,6 @@ const others = LEGAL.pages.filter((p) => p.href !== "/privacy/");
       <h2>政策更新</h2>
       <p>收資料的方式或用的工具變了，我們會改這頁，比較大的變動會記在<a href="/updates/">更新紀錄</a>。</p>
 
-      <div class="legal-updated">
-        <p>本版生效日期：{LEGAL.updated}。</p>
-        <ul class="legal-nav">
-          {others.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
-        </ul>
-      </div>
-    </div>
-  </section>
+    </article>
+  </div>
 </BaseLayout>

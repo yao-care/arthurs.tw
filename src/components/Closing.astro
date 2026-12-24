@@ -1,0 +1,15 @@
+---
+// 內頁收尾：傳網址。標語用 p 不用 h2，免得每一頁都多一個相同的小標。
+import UrlBar from "./UrlBar.astro";
+interface Props { cta: string }
+const { cta } = Astro.props;
+---
+<section class="band section-deep closing-bar">
+  <div class="wide">
+    <p class="hf">把現在的網址傳給我</p>
+    <div>
+      <UrlBar cta={cta} id={`url-${cta}`} />
+      <p>我看完告訴你問題在哪，值不值得重做。</p>
+    </div>
+  </div>
+</section>

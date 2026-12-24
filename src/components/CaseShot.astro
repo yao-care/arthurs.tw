@@ -1,0 +1,16 @@
+---
+// 案例網站的首頁畫面（電腦版），上緣標網址。圖由 scripts/case-shots.mjs 產生。
+import { CASES } from "../lib/site";
+interface Props { slug: string; sizes?: string; eager?: boolean; class?: string }
+const { slug, sizes = "100vw", eager = false, class: cls } = Astro.props;
+const c = CASES.find((x) => x.slug === slug)!;
+const host = c.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+---
+<span class:list={["screen", "screen-d", cls]}>
+  <span class="screen-bar" aria-hidden="true">{host}</span>
+  <img
+    src={`/images/cases/${slug}.webp`} width="1440" height="900" alt={`${c.name} 網站首頁畫面`} decoding="async"
+    srcset={`/images/cases/${slug}-800.webp 800w, /images/cases/${slug}.webp 1440w`} sizes={sizes}
+    loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined}
+  />
+</span>

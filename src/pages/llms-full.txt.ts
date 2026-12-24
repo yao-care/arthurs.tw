@@ -83,7 +83,7 @@ export const GET: APIRoute = async ({ site }) => {
   );
 
   rule();
-  push(`## 五個定位（品牌名 Arthurs 拆字：${PILLARS.map((p) => p.chars).join("·")}）`, "");
+  push("## 每個網站都會做到的五件事", "");
   for (const p of PILLARS) push(`### ${p.title}`, p.desc, "");
 
   rule();

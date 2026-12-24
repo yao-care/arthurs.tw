@@ -1,10 +1,13 @@
 ---
 import "../styles/variables.css";
 import "../styles/global.css";
+import "../styles/showcase.css";
+import "../styles/inner.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { organizationSchema, websiteSchema } from "../lib/seo";
 import { SITE } from "../lib/site";
+import { FONT_URL } from "../../scripts/heading-font.mjs";
 
 interface Props {
   title: string;
@@ -47,6 +50,8 @@ const gaId = import.meta.env.PUBLIC_GA_ID ?? SITE.gaId;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content={SITE.themeColor} />
+    <link rel="preload" href={FONT_URL} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={`@font-face{font-family:"Arthurs Heading";src:url("${FONT_URL}") format("woff2");font-weight:800;font-display:swap}`}></style>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {baseSchemas.map((s) => (
       <script type="application/ld+json" set:html={JSON.stringify(s)} />

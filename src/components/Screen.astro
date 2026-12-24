@@ -1,0 +1,23 @@
+---
+// 實站畫面：上緣一條網址，下面是該站當下的真實畫面。
+// 畫面資料在 src/lib/showcase.json，由 scripts/showcase-shots.mjs 重拍；這裡只負責顯示。
+import shots from "../lib/showcase.json";
+import { CASES } from "../lib/site";
+interface Props { name: string; sizes?: string; eager?: boolean; class?: string }
+const { name, sizes = "100vw", eager = false, class: cls } = Astro.props;
+const shot = shots.find((s) => s.name === name);
+if (!shot) throw new Error(`showcase.json 沒有這個畫面：${name}`);
+const { kind, alt, slug } = shot;
+const [w, h] = ({ d: [1440, 900], t: [768, 1030], m: [640, 1385], stage: [1700, 850], tall: [1100, 1290] } as Record<string, number[]>)[kind];
+const host = CASES.find((c) => c.slug === slug)!.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+const src = `/images/showcase/${name}.webp`;
+---
+<span class:list={["screen", `screen-${kind}`, cls]}>
+  <span class="screen-bar" aria-hidden="true">{host}</span>
+  <img
+    src={src} width={w} height={h} alt={alt} decoding="async"
+    srcset={kind === "d" ? `/images/showcase/${name}-800.webp 800w, ${src} 1440w` : undefined}
+    sizes={kind === "d" ? sizes : undefined}
+    loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined}
+  />
+</span>

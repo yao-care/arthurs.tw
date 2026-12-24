@@ -1,0 +1,35 @@
+---
+// 網址列：全站最重要的動作（傳網址）做成瀏覽器網址列的樣子，訪客直接打字。
+// 沒有 JS 時就是一般 GET 表單，照樣到 /website-check/；有 JS 時網址走 sessionStorage 帶過去。
+// cta：送出時補送 cta_click，欄位與 BaseLayout 的連結點擊一致，入口歸因不中斷。
+interface Props { cta: string; label?: string; id: string }
+const { cta, label = "傳網址，先幫我看", id } = Astro.props;
+---
+<form class="urlbar" action="/website-check/" method="get" data-cta-form={cta}>
+  <label for={id} class="sr-only">現在的網站網址</label>
+  <input id={id} type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="你現在的網址" />
+  <button type="submit" class="btn btn-primary">{label}</button>
+</form>
+<script>
+  document.querySelectorAll<HTMLFormElement>("form[data-cta-form]").forEach((form) => {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const value = form.querySelector("input")!.value.trim();
+      try { if (value) sessionStorage.setItem("arthurs_check_url", value); } catch {}
+      (window as any).gtag?.("event", "cta_click", {
+        link_content: form.dataset.ctaForm, link_url: form.getAttribute("action"), link_location: location.pathname,
+      });
+      location.href = form.getAttribute("action")!;
+    });
+  });
+</script>
+<style is:global>
+  .urlbar { display: flex; flex-direction: column; background: var(--color-white); border: 2px solid var(--color-primary-dark); margin: 0; }
+  .urlbar input {
+    flex: 1; min-width: 0; border: 0; background: none; color: var(--color-text);
+    font: inherit; font-size: var(--text-base); padding: 0.6em 0.8em;
+  }
+  .urlbar input::placeholder { color: var(--color-ink-soft); opacity: 1; }
+  .urlbar .btn { justify-content: space-between; border-radius: 0; font-family: inherit; }
+  @media (min-width: 640px) { .urlbar { flex-direction: row; } }
+</style>

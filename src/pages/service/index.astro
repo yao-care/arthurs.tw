@@ -1,68 +1,134 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Cta from "../../components/Cta.astro";
+import Screen from "../../components/Screen.astro";
+import UrlBar from "../../components/UrlBar.astro";
+import "../../styles/service.css";
 import { breadcrumbSchema, serviceSchema } from "../../lib/seo";
 const schemas = [
   breadcrumbSchema([{ name: "首頁", path: "/" }, { name: "服務方式", path: "/service/" }]),
   serviceSchema(),
 ];
 const services = [
-  { title: "一次性顧問服務（核心）", desc: "看不懂 AI、沒空管網站？交給我，用 AI 幫你把網站建好、交接、帶你上手，這波你也跟得上。", href: "/pricing/" },
+  { title: "一次性顧問服務（核心）", desc: "看不懂 AI、沒空管網站，都可以交給我。我用 AI 把網站建好、交接，再帶你上手。", href: "/pricing/" },
   { title: "帶你用 AI 聊天更新", desc: "交接時手把手教你，用一般說話的方式請 AI 改網站——新增產品、修改介紹，不必再回頭找廠商。", href: "/how-it-works/" },
   { title: "網站完全是你的", desc: "帳號、網址、網站資料都在你名下，附完整交接文件；日後想自己管、或交給別人接手都可以。", href: "/pricing/" },
 ];
-// 服務方式主軸：這是顧問服務，重點在帶你上手、把資產交到你手上（非建站工序）。
-const flow = [
-  { title: "先幫你判斷", desc: "看你現在的狀況，老實說這件事對你值不值得做、怎麼做最划算。這段不收錢。" },
-  { title: "難的部分我幫你扛", desc: "技術的部分你不用碰，我用 AI 一次幫你做好。做出來就是你的，以後想改，開口講就行。" },
-  { title: "帶你上手（重點在這）", desc: "我不是把網站丟給你就走。我會坐下來教你，教到你自己也能改網站、看得懂數據為止。" },
-  { title: "之後你自己顧", desc: "網站和帳號都是你的，AI 幫你持續顧。卡住了再回來找我。" },
+// 講法範例與四個要素出自 /articles/how-to-tell-ai-to-change-website/，改那篇時這裡一起改。
+const parts = [
+  { k: "哪一頁", v: "服務頁" },
+  { k: "哪個位置", v: "營業時間" },
+  { k: "改成什麼", v: "週六也有開" },
+  { k: "為什麼", v: "這個月開始週六上班" },
 ];
 ---
 <BaseLayout title="服務方式" description="Arthurs 的核心是一次性顧問服務：看不懂 AI 也沒關係，我用 AI 幫你把網站建好、帶你上手，並讓網站內容持續成長。" schemas={schemas}>
-  <section class="page-head">
-    <div class="container">
+  <section class="svc-head">
+    <div class="wide">
       <p class="breadcrumb"><a href="/">首頁</a> ／ 服務方式</p>
-      <h1>服務方式</h1>
-      <p class="lede">你缺的不是一個網站，是一個懂 AI、又願意教會你的人。我做的就是這件事。</p>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container">
-      <span class="eyebrow">怎麼進行</span>
-      <h2 class="section-title">從幫你判斷，到你自己顧得動。</h2>
-      <div class="grid grid-2" style="margin-top: 2rem;">
-        {flow.map((s, i) => (
-          <div class="card"><span class="num-badge">{i + 1}</span><h3>{s.title}</h3><p class="muted">{s.desc}</p></div>
-        ))}
+      <div class="svc-title">
+        <h1>服務方式</h1>
+        <p>一次性顧問服務：我看過現況、用 AI 把網站建好、交接給你，再帶你上手。沒有月費。</p>
       </div>
-      <p class="lede" style="margin-top: 1.75rem;">
-        AI 工具會給你一百種做法，但哪一種對你的生意是對的，它不會替你選，選錯了也不會替你扛。這才是你付顧問費換到的東西。想比較清楚，看<a href="/qa/why-not-ai-website-builder/">跟自己用 AI 建站工具差在哪</a>這一題。
-      </p>
-      <p class="fs-sm muted" style="margin-top: 1rem;">我不保證排名，也沒有人保得了。別家開口就保證的，先看<a href="/articles/seo-guaranteed-first-page/">SEO 保證第一頁，能信嗎</a>。</p>
-      <p style="margin-top: 1.5rem;"><Cta /></p>
-      <p class="fs-sm muted" style="margin-top: 1rem;">我人在台中。中部想當面談就約時間，其他縣市線上進行，細節在<a href="/taichung/">台中與中部</a>這一頁。</p>
+    </div>
+    <div class="strip">
+      <Screen name="sutta-topic-d" sizes="(min-width: 768px) 46vw, 90vw" eager />
+      <Screen name="evidencetoday-topics-t" />
+      <Screen name="folk-temples-d" sizes="(min-width: 768px) 46vw, 90vw" />
     </div>
   </section>
-  <section class="section section-soft">
-    <div class="container">
-      <span class="eyebrow">想更深入</span>
-      <h2 class="section-title">這幾件事，各有一頁講清楚。</h2>
-      <div class="grid grid-3" style="margin-top: 2rem;">
+
+  {/* 四個階段：每一段的構圖都不同，圖都是那一段實際會看到的畫面 */}
+  <section class="band">
+    <div class="wide step step-check">
+      <Screen name="arthurs-check" />
+      <div>
+        <h2>判斷要不要做</h2>
+        <p>看你現在的狀況，老實說這件事對你值不值得做、怎麼做最划算。</p>
+        <p class="free">這段不收錢。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band section-soft">
+    <div class="wide step step-build">
+      <div>
+        <h2>技術的部分，<span class="nb">我用 AI 做好</span></h2>
+        <p>你不用碰技術。做出來就是你的，以後想改，開口講就行。</p>
+        <p><a class="txt-link" href="/pricing/">包含哪些項目</a></p>
+      </div>
+      <a href="/cases/evidencetoday/"><Screen name="evidencetoday-ingredients-d" sizes="(min-width: 1024px) 80vw, 100vw" /></a>
+    </div>
+  </section>
+
+  <section class="band section-deep">
+    <div class="wide step-teach">
+      <h2>帶你上手</h2>
+      <p class="say">「把服務頁的營業時間改成週六也有開，因為我們從這個月開始週六上班」</p>
+      <dl>{parts.map((p) => <div><dt>{p.k}</dt><dd>{p.v}</dd></div>)}</dl>
+      <p class="teach-note">一句話講清楚這四樣，AI 就不容易改錯。我不是把網站丟給你就走，會坐下來教，教到你自己也能改網站、看得懂數據為止。<a class="txt-link" href="/articles/how-to-tell-ai-to-change-website/">更多講法</a></p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wide step step-own">
+      <div>
+        <h2>之後你自己顧</h2>
+        <p>網站和帳號都是你的，AI 幫你持續顧。卡住了再回來找我。</p>
+        <p>你現在看的這個網站也是這樣顧的，每次改了什麼都記在<a class="txt-link" href="/updates/">更新紀錄</a>。</p>
+        <p><a class="txt-link" href="/cases/evidencetoday/">本日有據</a>的業主本業是藥師，現在整站的內容優化，他一個人做得完。</p>
+      </div>
+      <Screen name="arthurs-log" />
+    </div>
+  </section>
+
+  <section class="band section-light">
+    <div class="wide plain">
+      <h2>跟自己用 AI 工具做，<span class="nb">差在有人替你選</span></h2>
+      <div>
+        <p>AI 工具會給你一百種做法，但哪一種對你的生意是對的，它不會替你選，選錯了也不會替你扛。這才是你付顧問費換到的東西。想比較清楚，看<a class="txt-link" href="/qa/why-not-ai-website-builder/">跟自己用 AI 建站工具差在哪</a>這一題。</p>
+        <p>我不保證排名，也沒有人保得了。別家開口就保證的，先看<a class="txt-link" href="/articles/seo-guaranteed-first-page/">SEO 保證第一頁，能信嗎</a>。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="meet">
+    <figure>
+      <img src="/images/photos/taichung-theater.webp" width="1800" height="918" loading="lazy" decoding="async" alt="傍晚的臺中國家歌劇院與戶外草坡" />
+      <figcaption class="photo-credit wide">臺中國家歌劇院。攝影：Yao-ting Tsai／Unsplash</figcaption>
+    </figure>
+    <div class="wide meet-text">
+      <div>
+        <h2>我人在台中</h2>
+        <p>中部想當面談就約時間，其他縣市線上進行，細節在<a class="txt-link" href="/taichung/">台中與中部</a>這一頁。</p>
+      </div>
+      <div>
+        <UrlBar cta="service" id="url-service" />
+        <p class="meet-note">把現在的網址傳給我，我看完告訴你值不值得重做。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band section-soft">
+    <div class="wide more">
+      <div>
+        <h2>找我之前，<span class="nb">可以先看這幾頁</span></h2>
+        <ul>
+          <li>你手上有舊網站：<a href="/articles/repair-or-rebuild-website/">修一修就好，還是整個重做</a></li>
+          <li>每年都在付維護費：<a href="/articles/what-website-maintenance-actually-is/">網站維護到底在維護什麼</a></li>
+          <li>怕被廠商綁住：<a href="/articles/who-owns-the-website-data/">網站資料到底屬於客戶還是廠商</a></li>
+          <li>想看做過的網站：<a href="/cases/">已經上線的案例</a>，每一個都點得進去</li>
+        </ul>
+      </div>
+      <div>
+        <h2>這幾件事，<span class="nb">各有一頁講清楚</span></h2>
         {services.map((s) => (
-          <a href={s.href} class="card card-link">
-            <h3>{s.title}</h3>
-            <p class="muted">{s.desc}</p>
-          </a>
+          <details class="fold">
+            <summary><h3>{s.title}</h3></summary>
+            <p>{s.desc}</p>
+            <p><a class="txt-link" href={s.href} aria-label={`${s.title}的說明頁`}>看這一頁</a></p>
+          </details>
         ))}
       </div>
-      <h3 style="margin-top: 2rem;">找我之前，可以先看這幾頁</h3>
-      <ul>
-        <li>你手上有舊網站：<a href="/articles/repair-or-rebuild-website/">修一修就好，還是整個重做</a></li>
-        <li>每年都在付維護費：<a href="/articles/what-website-maintenance-actually-is/">網站維護到底在維護什麼</a></li>
-        <li>怕被廠商綁住：<a href="/articles/who-owns-the-website-data/">網站資料到底屬於客戶還是廠商</a></li>
-        <li>想看做過的網站：<a href="/cases/">已經上線的案例</a>，每一個都點得進去</li>
-      </ul>
     </div>
   </section>
 </BaseLayout>

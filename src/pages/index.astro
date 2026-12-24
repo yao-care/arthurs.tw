@@ -1,10 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Cta from "../components/Cta.astro";
+import Screen from "../components/Screen.astro";
+import Stage from "../components/Stage.astro";
+import UrlBar from "../components/UrlBar.astro";
+import "../styles/home.css";
 import { getCollection } from "astro:content";
 import {
-  SITE, PAINS, SOLUTIONS, STEPS, PLAN, OWNERSHIP,
-  FEATURED_QA, PILLARS, CASES, POSITIONING,
+  PAINS, SOLUTIONS, STEPS, PLAN, OWNERSHIP,
+  FEATURED_QA, PILLARS, CASES, SERVICE_AREAS,
 } from "../lib/site";
 import { serviceSchema, faqSchema } from "../lib/seo";
 
@@ -15,221 +19,244 @@ const featured = [...new Set(FEATURED_QA)].filter((slug) => qa.some((q) => q.id 
 const faq = faqSchema(
   featured.slice(0, 10).map((slug) => ({ question: questionOf(slug), answer: answerOf(slug) })).filter((x) => x.answer)
 );
-const caseWall = CASES;
-// 有寫內頁的案例才連站內，避免連到不存在的頁（判斷方式與 /cases/ 一致）。
-const detailed = new Set((await getCollection("cases")).map((e) => e.id));
+// 案例的名稱、產業、說明一律取自 CASES；這裡只決定哪一個放大、用哪一張實站畫面。
+const c = (slug: string) => CASES.find((x) => x.slug === slug)!;
+const hostOf = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+const lead = c("evidencetoday");
+const local = c("olderkkk");
+const deity = c("folk");
+const trio = c("crin-healthcare");
+const rail = [
+  { slug: "dreamer868", img: "dreamer868-story-d", wide: true },
+  { slug: "appi-news", img: "appi-news-m" },
+  { slug: "twdro", img: "twdro-rules-d", wide: true },
+  { slug: "sutta-io", img: "sutta-m" },
+  { slug: "weiqi-kids", img: "weiqi-kids-m" },
+  { slug: "yao-care", img: "yao-care-m" },
+];
+const others = ["vuko", "arthurs"];
+// 講法範例出自 /articles/how-to-tell-ai-to-change-website/，改那篇時這裡一起改。
+const asks = [
+  "產品頁的第三項，把「兩年保固」改成「三年保固」",
+  "關於我們那段講創業故事的，太長了，砍成三句話",
+  "所有頁面裡寫「敝公司」的地方，改成「我們」",
+];
 ---
 <BaseLayout
   title="AI 網站顧問，幫你把網站建好、帶你上手"
   description="網站做完就放著沒人管？我用 AI 幫你重做一個網站，網址和帳號都開在你名下。做完交接給你，帶你上手，之後用聊天就能改。看不懂沒關係。"
   schemas={[serviceSchema(), faq]}
 >
-  {/* 1. Hero */}
-  <section class="hero section">
-    <div class="container">
-      <h1>看不懂 AI、沒空管網站？<br />我用 AI 幫你把網站建好，帶你上手。</h1>
-      <p class="sub">
-        把網站交給我，一次做好。之後你自己用聊天更新，不用再找廠商。
-      </p>
-      <div class="hero-check">
-        <p class="hero-check-title">先把現在的網址傳給我，我幫你看問題在哪。</p>
-        <p class="hero-check-note">不用先決定要不要重做，看完再說。</p>
-        <p style="margin: 0;"><Cta size="lg" cta="home-hero" label="傳網址，先幫我看" /></p>
+  {/* 1. 第一屏：作品台佔滿整個寬度，標題與網址列在下面 */}
+  <section class="opening">
+    <Stage />
+    <div class="wide">
+      <h1><span class="nb">看不懂 AI、</span><span class="nb">沒空管網站？</span><br /><span class="nb">我用 AI 幫你把</span><span class="nb">網站建好，</span><span class="nb">帶你上手。</span></h1>
+      <div class="opening-row">
+        <p>把網站交給我，一次做好。之後你自己用聊天更新，不用再找廠商。</p>
+        <div>
+          <UrlBar cta="home-hero" id="url-hero" />
+          <p class="opening-note">把現在的網址傳給我，我幫你看問題在哪。</p>
+        </div>
       </div>
-      <p class="hero-pillars-lead">同一個網站，會替你做到這五件事：</p>
-      <ul class="hero-acronym">
-        {PILLARS.map((p) => (
-          <li>
-            <span class="ha-term">{[...p.label].map((ch, i) => (p.hi.includes(i) ? <b>{ch}</b> : ch))}</span>
-            <span class="ha-cn">{p.note}</span>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 
-  {/* 2. 痛點 */}
-  <section class="section section-light">
-    <div class="container">
-      <span class="eyebrow">你不孤單</span>
-      <h2 class="section-title">網站你有，<br />只是好幾年沒有人動過。</h2>
-      <div class="grid grid-3" style="margin-top: 2rem;">
+  {/* 2. 案例：三個放大、大小與位置都不同，其餘橫向滑動 */}
+  <section class="band works section-soft">
+    <div class="wide">
+      <header class="works-head">
+        <h2><span class="nb">這幾個網站都在線上，</span><span class="nb">點進去就看得到。</span></h2>
+        <a href="/cases/" class="btn btn-secondary">看全部案例</a>
+      </header>
+      <a href={`/cases/${lead.slug}/`} class="work work-lead">
+        <Screen name="evidencetoday-ingredients-d" sizes="(min-width: 1024px) 66vw, 100vw" />
+        <span class="work-text"><strong>{lead.name}</strong><small>{lead.industry}</small><span>{lead.desc}</span></span>
+      </a>
+      <a href={`/cases/${local.slug}/`} class="work work-local">
+        <Screen name="olderkkk-m" />
+        <span class="work-text"><strong>{local.name}</strong><small>{local.industry}</small><span>{local.desc}</span></span>
+      </a>
+      <a href={`/cases/${deity.slug}/`} class="work work-deity">
+        <Screen name="folk-deities-d" sizes="(min-width: 1024px) 60vw, 92vw" />
+        <span class="work-text"><strong>{deity.name}</strong><small>{deity.industry}</small><span>{deity.desc}</span></span>
+      </a>
+    </div>
+    <div class="rail-wrap">
+      <div class="case-rail" tabindex="0" role="region" aria-label="其他上線的網站，可左右滑動">
+        {rail.map((r) => (
+          <a href={`/cases/${r.slug}/`} class:list={["work", "rail-item", r.wide && "rail-wide"]}>
+            <Screen name={r.img} sizes="(min-width: 1024px) 38rem, 20rem" />
+            <span class="work-text"><strong>{c(r.slug).name}</strong><small>{c(r.slug).industry}</small><span>{c(r.slug).desc}</span></span>
+          </a>
+        ))}
+        <div class="rail-more">
+          {others.map((slug) => (
+            <a href={`/cases/${slug}/`} class="work"><span class="work-text"><strong>{c(slug).name}</strong><small>{c(slug).industry}</small><span>{c(slug).desc}</span></span></a>
+          ))}
+        </div>
+      </div>
+      <div class="wide rail-ctl" hidden>
+        <button type="button" data-dir="-1" aria-label="往前看">←</button>
+        <button type="button" data-dir="1" aria-label="往後看">→</button>
+      </div>
+    </div>
+  </section>
+
+  {/* 3. 現況：街景照片與六種情況 */}
+  <section class="band">
+    <div class="wide pains">
+      <figure class="pains-photo">
+        <img src="/images/photos/taichung-street.webp" width="1000" height="1219" loading="lazy" decoding="async" alt="台中街道，兩側是老店招牌" />
+        <figcaption class="photo-credit">攝影：Nicolas Ryan／Unsplash</figcaption>
+      </figure>
+      <div>
+        <h2><span class="nb">網站你有，</span><span class="nb">只是好幾年沒有人動過。</span></h2>
         {PAINS.map((p) => (
-          <div class="card">
-            <h3>{p.title}</h3>
-            <p class="muted">{p.desc}</p>
-            {p.href && <p style="margin-top: 0.5rem;"><a href={p.href}>了解更多</a></p>}
-          </div>
-        ))}
-      </div>
-      <p class="lede" style="margin-top: 2rem;">
-        這些都補得回來。你做這行幾十年的本事、老客戶的信任都還在，缺的只是讓網路上查得到。網站要做的就是這件事。
-      </p>
-    </div>
-  </section>
-
-  {/* 3. 核心解法 */}
-  <section class="section">
-    <div class="container">
-      <span class="eyebrow">核心解法</span>
-      <h2 class="section-title">再做一個放著不動的網站，沒有意義。</h2>
-      <p class="lede">
-        我們用你手上現有的公司資料，做一個你自己顧得動的新網站。不用學複雜後台，改東西也不必每次都回頭找網站公司。
-      </p>
-      <div class="grid grid-2" style="margin-top: 2rem;">
-        {SOLUTIONS.map((s, i) => (
-          <div class="card">
-            <span class="num-badge">{i + 1}</span>
-            <h3>{s.title}</h3>
-            <p class="muted">{s.desc}</p>
-          </div>
+          <details class="fold">
+            <summary><h3>{p.title}</h3></summary>
+            <p>{p.desc}</p>
+            {p.href && <p><a class="txt-link" href={p.href}>怎麼處理</a></p>}
+          </details>
         ))}
       </div>
     </div>
   </section>
 
-  {/* 五大定位 —— 品牌名 Arthurs 逐字揭曉（A·R·T·H·U + r·s） */}
-  <section class="section section-soft">
-    <div class="container">
-      <span class="eyebrow">為什麼叫 Arthurs</span>
-      <h2 class="section-title">這個名字拆開來，<br />是我們對每個網站的五個承諾。</h2>
-      <p class="brand-word" aria-label="Arthurs">
-        {PILLARS.map((p) => <span class="brand-word-live">{p.chars}</span>)}<span class="brand-word-tail">s</span>
-      </p>
-      <p class="lede" style="margin-top: 1rem;">A·R 來自 AI-Ready，最後的 R 是 Rankable，中間 T·H·U 各一個；結尾的 s 是複數。</p>
-      <div class="grid grid-3" style="margin-top: 2rem;">
-        {PILLARS.map((p) => (
-          <div class="card">
-            <span class="num-badge">{p.chars}</span>
-            <h3>{p.title}</h3>
-            <p class="muted">{p.desc}</p>
-            {p.href && <p style="margin-top: 0.5rem;"><a href={p.href}>了解更多</a></p>}
-          </div>
-        ))}
+  {/* 4. 用聊天更新 */}
+  <section class="band section-deep">
+    <div class="wide chat">
+      <div class="chat-text">
+        <h2>{SOLUTIONS[0].title}</h2>
+        <p>{SOLUTIONS[0].desc}像這樣講就可以：</p>
+        <ul class="asks">{asks.map((a) => <li>{a}</li>)}</ul>
+        <p class="chat-links"><a class="txt-link" href="/articles/how-to-tell-ai-to-change-website/">話該怎麼講才會改對</a></p>
       </div>
+      <figure class="chat-shot">
+        <Screen name="evidencetoday-article-d" sizes="(min-width: 1024px) 58vw, 100vw" />
+        <figcaption>{lead.name}的文章頁。整站的內容優化由業主自己做。</figcaption>
+      </figure>
     </div>
   </section>
 
-  {/* 7. 三步驟建置流程 */}
-  <section class="section section-light">
-    <div class="container">
-      <span class="eyebrow">三步驟</span>
-      <h2 class="section-title">交給我們，三步就上線。</h2>
-      <div class="grid grid-3" style="margin-top: 2rem;">
-        {STEPS.map((s, i) => (
-          <div class="card">
-            <span class="num-badge">{i + 1}</span>
-            <h3>{s.title}</h3>
-            <p class="muted">{s.desc}</p>
-          </div>
-        ))}
-      </div>
+  {/* 5. 三步驟：同一個網站的電腦、平板、手機畫面 */}
+  <section class="band">
+    <div class="wide">
+      <h2>做網站的三個步驟</h2>
+      <a href={`/cases/${trio.slug}/`} class="trio">
+        <Screen name="crin-d" sizes="(min-width: 1024px) 58vw, 100vw" />
+        <Screen name="crin-t" />
+        <Screen name="crin-m" />
+      </a>
+      <p class="trio-note"><strong>{trio.name}</strong>的電腦、平板、手機版面。{trio.desc}</p>
+      <ol class="steps">
+        {STEPS.map((s) => <li><h3>{s.title}</h3><p>{s.desc}</p></li>)}
+      </ol>
     </div>
   </section>
 
-  {/* 8. 一次性顧問服務方案 */}
-  <section class="section">
-    <div class="container">
-      <span class="eyebrow">一次性顧問服務</span>
-      <h2 class="section-title">看不懂沒關係，交給我，一次幫你把 AI 網站做好。</h2>
-      <p class="lede">{POSITIONING}</p>
-      <div class="grid grid-2" style="margin-top: 2rem;">
-        <div class="card">
-          <h3>這個顧問服務幫你搞定的事</h3>
-          <ul class="check-list" style="margin-top: 0.75rem;">
-            {PLAN.includes.map((x) => <li>{x}</li>)}
-          </ul>
-        </div>
-        <div class="card">
-          <h3>這些另外自備</h3>
-          <ul class="x-list" style="margin-top: 0.75rem;">
-            {PLAN.extra.map((x) => <li>{x}</li>)}
-          </ul>
-          <p class="muted" style="margin-top: 1rem;">
-            部分功能（{PLAN.notFits.slice(0, 5).join("、")}等）不包含或需另外評估。
-          </p>
+  {/* 6. 左邊三件事，右邊是本站真的更新紀錄 */}
+  <section class="band section-light">
+    <div class="wide does">
+      <div>
+        <h2><span class="nb">除了版面，</span><span class="nb">還會做好這三件事。</span></h2>
+        <div class="does-list">
+          {PILLARS.filter((p) => p.home).map((p) => (
+            <div>
+              <h3><a class="txt-link" href={p.href}>{p.title}</a></h3>
+              <p>{p.desc}</p>
+            </div>
+          ))}
         </div>
       </div>
-      <p class="btn-row" style="margin-top: 1.5rem;">
-        <a href="/pricing/" class="btn btn-secondary">看顧問服務內容</a>
-        <a href="/diy/" class="btn btn-secondary">會用 Claude？也可以自己做（DIY）</a>
-      </p>
+      <a href="/updates/" class="does-log">
+        <Screen name="arthurs-log" />
+        <span>本站的一筆更新紀錄：為什麼改、AI 做了什麼、人工確認了什麼</span>
+      </a>
     </div>
   </section>
 
-  {/* 9. 所有權 */}
-  <section class="section section-deep">
-    <div class="container">
-      <span class="eyebrow">網站所有權</span>
-      <h2 class="section-title">網站做完就整套交給你，<br />不留在我們的系統裡。</h2>
-      <div class="grid grid-2" style="margin-top: 1.5rem; gap: 0.75rem;">
-        {OWNERSHIP.map((o) => (
-          <div class="card" style="background: var(--color-white-a12); border-color: var(--color-white-a20); color: var(--color-text-on-dark); box-shadow: none;">
-            <strong style="font-size: var(--text-lg);">{o}</strong>
-          </div>
-        ))}
+  {/* 7. 服務內容與所有權 */}
+  <section class="band">
+    <div class="wide plan">
+      <div class="plan-head">
+        <h2>一次性顧問服務</h2>
+        <p>付一次顧問費，沒有月費。<a class="txt-link" href="/qa/how-much-does-it-cost/">多少錢直接問我</a>，加 LINE 或來信。</p>
+        <p class="btn-row">
+          <a href="/pricing/" class="btn btn-secondary">看顧問服務內容</a>
+          <a href="/diy/" class="btn btn-secondary">自己動手做（DIY）</a>
+        </p>
       </div>
-      <p style="margin-top: 1.5rem; max-width: 46ch;">
-        以後不找我們了，網站照常能用，要換人接手也可以。
-      </p>
-    </div>
-  </section>
-
-  {/* 10. 案例牆（真實作品） */}
-  <section class="section">
-    <div class="container">
-      <span class="eyebrow">真實作品</span>
-      <h2 class="section-title">這幾個網站都在線上，點進去就看得到。</h2>
-      <div class="grid grid-3" style="margin-top: 2rem;">
-        {caseWall.map((c) => (
-          /* 有站內內頁就連站內：首頁的訪客多半還在確認我們是誰，跳去客戶站就不會回來。 */
-          <a
-            href={detailed.has(c.slug) ? `/cases/${c.slug}/` : (c.deep ?? c.url)}
-            class="card card-link case-card"
-            {...(detailed.has(c.slug) ? {} : { target: "_blank", rel: "noopener" })}
-          >
-            {/* 截圖是該站首頁的實際畫面，不是示意圖 */}
-            <img class="case-shot" src={`/images/cases/${c.slug}.webp`} width="800" height="500" loading="lazy" decoding="async" alt={`${c.name} 網站首頁畫面`} />
-            <span class="case-card-body">
-              <span class="badge">{c.industry}</span>
-              <h3>{c.name}</h3>
-              <p class="muted">{c.desc}</p>
-            </span>
-          </a>
-        ))}
+      <div class="plan-body">
+        <h3>包含</h3>
+        <ul class="plan-list">{PLAN.includes.map((x) => <li>{x}</li>)}</ul>
+        <h3>你另外自備</h3>
+        <p>{PLAN.extra.join("、")}。</p>
+        <h3>不包含或需另外評估</h3>
+        <p>{PLAN.notFits.slice(0, 5).join("、")}等。</p>
       </div>
-      <p style="margin-top: 1.5rem;"><a href="/cases/" class="btn btn-secondary">看全部案例</a></p>
     </div>
   </section>
 
-  {/* 11. 精選 QA */}
-  <section class="section section-soft">
-    <div class="container">
-      <span class="eyebrow">常見問題</span>
-      <h2 class="section-title">買之前，你可能想問。</h2>
-      <div class="grid grid-2" style="margin-top: 2rem;">
+  {/* 所有權：每個案例自己的網址，直接排成版面 */}
+  <section class="band section-deep own">
+    <div class="wide">
+      <h2><span class="nb">網站做完就整套交給你，</span><span class="nb">不留在我們的系統裡。</span></h2>
+      <ul class="own-list">{OWNERSHIP.map((o) => <li>{o}</li>)}</ul>
+      <p>以後不找我們了，網站照常能用，要換人接手也可以。詳細寫在<a class="txt-link" href="/qa/who-owns-the-website/">網站到底屬於誰</a>。</p>
+    </div>
+    <div class="own-hosts hf" aria-hidden="true">{CASES.map((x) => <span>{hostOf(x.url)}</span>)}</div>
+  </section>
+
+  {/* 8. 常見問題：完整答案直接展開 */}
+  <section class="band section-soft">
+    <div class="wide qa">
+      <div class="qa-head">
+        <h2>常見問題</h2>
+        <p class="btn-row"><a href="/qa/" class="btn btn-secondary">看全部常見問題</a></p>
+        <p class="qa-note">業務保證排 Google 第一頁？看<a class="txt-link" href="/articles/seo-guaranteed-first-page/">SEO 保證第一頁，能信嗎</a></p>
+      </div>
+      <div>
         {featured.slice(0, 12).map((slug) => (
-          <a href={`/qa/${slug}/`} class="card card-link">
-            <h3 style="font-size: var(--text-lg);">{questionOf(slug)}</h3>
-            {answerOf(slug) && <p class="muted">{answerOf(slug).slice(0, 60)}…</p>}
-          </a>
+          <details class="fold">
+            <summary><h3>{questionOf(slug)}</h3></summary>
+            {answerOf(slug) && <p>{answerOf(slug)}</p>}
+            <p><a class="txt-link" href={`/qa/${slug}/`} aria-label={`看完整回答：${questionOf(slug)}`}>看完整回答</a></p>
+          </details>
         ))}
       </div>
-      <p style="margin-top: 1.5rem;"><a href="/qa/" class="btn btn-secondary">看全部常見問題</a></p>
-      <p class="fs-sm muted" style="margin-top: 1rem;">業務跟你說保證排 Google 第一頁？先看這篇：<a href="/articles/seo-guaranteed-first-page/">SEO 保證第一頁，能信嗎</a>。</p>
     </div>
   </section>
 
-  {/* 12. 最終 CTA */}
-  <section class="section section-deep">
-    <div class="container text-center">
-      <h2 class="section-title mx-auto">先不用決定要不要重做網站。</h2>
-      <p class="lede mx-auto" style="margin-top: 1rem;">
-        把現在的網站網址傳給我。我先看三件事：內容過期了沒、Google 讀不讀得懂、AI 講不講得出你在做什麼。看完再告訴你值不值得重做。
-      </p>
-      <p style="margin-top: 1.75rem;">
-        <Cta size="lg" />
-      </p>
+  {/* 9. 收尾：整頁寬的網址列 */}
+  <section class="band closing">
+    <div class="wide closing-grid">
+      <h2>先不用決定<span class="nb">要不要重做網站。</span></h2>
+      <UrlBar cta="home-closing" id="url-closing" />
+      <div class="closing-text">
+        <p>我會看內容過期了沒、Google 讀不讀得懂、AI 講不講得出你在做什麼，再告訴你值不值得重做。</p>
+        <p class="closing-note">我人在<a class="txt-link" href="/taichung/">台中</a>。{SERVICE_AREAS.meetupLabel}可以約當面談，其他縣市線上進行。</p>
+      </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const rail = document.querySelector<HTMLElement>(".case-rail");
+  const ctl = document.querySelector<HTMLElement>(".rail-ctl");
+  if (rail && ctl) {
+    ctl.hidden = false;
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const buttons = [...ctl.querySelectorAll("button")];
+    const sync = () => {
+      buttons[0].disabled = rail.scrollLeft < 8;
+      buttons[1].disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8;
+    };
+    buttons.forEach((b) => b.addEventListener("click", () => {
+      rail.scrollBy({ left: Number(b.dataset.dir) * rail.clientWidth * 0.7, behavior: still.matches ? "auto" : "smooth" });
+    }));
+    rail.addEventListener("scroll", sync, { passive: true });
+    addEventListener("resize", sync);
+    sync();
+  }
+</script>

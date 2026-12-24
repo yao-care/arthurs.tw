@@ -1,0 +1,214 @@
+[
+  {
+    "name": "stage-folk",
+    "slug": "folk",
+    "url": "https://folk.tw/",
+    "kind": "stage",
+    "alt": "神酷 folk 首頁，直排的農曆日期與查籤詩入口",
+    "trim": 8
+  },
+  {
+    "name": "stage-folk-m",
+    "slug": "folk",
+    "url": "https://folk.tw/",
+    "kind": "stage-m",
+    "alt": "神酷 folk 首頁，直排的農曆日期與查籤詩入口",
+    "trim": 8
+  },
+  {
+    "name": "stage-evidencetoday",
+    "slug": "evidencetoday",
+    "url": "https://evidencetoday.news/topics/",
+    "kind": "stage",
+    "alt": "本日有據的健康專題頁，每個主題配一張插畫",
+    "scroll": 60
+  },
+  {
+    "name": "stage-evidencetoday-m",
+    "slug": "evidencetoday",
+    "url": "https://evidencetoday.news/topics/",
+    "kind": "stage-m",
+    "alt": "本日有據的健康專題頁，每個主題配一張插畫",
+    "scroll": 150
+  },
+  {
+    "name": "stage-olderkkk",
+    "slug": "olderkkk",
+    "url": "https://www.olderkkk.com/",
+    "kind": "stage",
+    "alt": "鄭骨館體雕中心首頁"
+  },
+  {
+    "name": "stage-olderkkk-m",
+    "slug": "olderkkk",
+    "url": "https://www.olderkkk.com/",
+    "kind": "stage-m",
+    "alt": "鄭骨館體雕中心首頁"
+  },
+  {
+    "name": "stage-crin-healthcare",
+    "slug": "crin-healthcare",
+    "url": "https://crinhealthcare.org/",
+    "kind": "stage",
+    "alt": "國際醫療減碳協會首頁"
+  },
+  {
+    "name": "stage-crin-healthcare-m",
+    "slug": "crin-healthcare",
+    "url": "https://crinhealthcare.org/",
+    "kind": "stage-m",
+    "alt": "國際醫療減碳協會首頁"
+  },
+  {
+    "name": "stage-dreamer868",
+    "slug": "dreamer868",
+    "url": "https://www.dreamer868.com/",
+    "kind": "stage",
+    "alt": "尊茂財務規劃首頁"
+  },
+  {
+    "name": "stage-dreamer868-m",
+    "slug": "dreamer868",
+    "url": "https://www.dreamer868.com/",
+    "kind": "stage-m",
+    "alt": "尊茂財務規劃首頁"
+  },
+  {
+    "name": "evidencetoday-ingredients-d",
+    "slug": "evidencetoday",
+    "url": "https://evidencetoday.news/ingredients/",
+    "kind": "d",
+    "alt": "本日有據的成分解析頁，每種成分一張照片"
+  },
+  {
+    "name": "evidencetoday-article-d",
+    "slug": "evidencetoday",
+    "url": "https://evidencetoday.news/articles/autonomic-nervous-dysfunction-anxiety-guide/",
+    "kind": "d",
+    "alt": "本日有據的一篇健康文章"
+  },
+  {
+    "name": "folk-deities-d",
+    "slug": "folk",
+    "url": "https://folk.tw/deities/",
+    "kind": "d",
+    "alt": "神酷 folk 的神明圖譜，每尊神明一張照片",
+    "scroll": 610
+  },
+  {
+    "name": "folk-temples-d",
+    "slug": "folk",
+    "url": "https://folk.tw/temples/",
+    "kind": "d",
+    "alt": "神酷 folk 的廟宇頁，列出代表名廟的照片",
+    "scroll": 900
+  },
+  {
+    "name": "olderkkk-m",
+    "slug": "olderkkk",
+    "url": "https://www.olderkkk.com/",
+    "kind": "m",
+    "alt": "鄭骨館體雕中心的手機版首頁"
+  },
+  {
+    "name": "dreamer868-story-d",
+    "slug": "dreamer868",
+    "url": "https://www.dreamer868.com/articles/family-story-42/",
+    "kind": "d",
+    "alt": "尊茂財務規劃用法院判決寫成的故事頁"
+  },
+  {
+    "name": "twdro-rules-d",
+    "slug": "twdro",
+    "url": "https://twdro.net/rules/compare/",
+    "kind": "d",
+    "alt": "台灣無人機足球的規則比較頁",
+    "scroll": 335
+  },
+  {
+    "name": "crin-d",
+    "slug": "crin-healthcare",
+    "url": "https://crinhealthcare.org/",
+    "kind": "d",
+    "alt": "國際醫療減碳協會網站的電腦版"
+  },
+  {
+    "name": "crin-t",
+    "slug": "crin-healthcare",
+    "url": "https://crinhealthcare.org/",
+    "kind": "t",
+    "alt": "國際醫療減碳協會網站的平板版"
+  },
+  {
+    "name": "crin-m",
+    "slug": "crin-healthcare",
+    "url": "https://crinhealthcare.org/",
+    "kind": "m",
+    "alt": "國際醫療減碳協會網站的手機版"
+  },
+  {
+    "name": "appi-news-m",
+    "slug": "appi-news",
+    "url": "https://appi.news/",
+    "kind": "m",
+    "alt": "APPI News 的手機版首頁"
+  },
+  {
+    "name": "sutta-m",
+    "slug": "sutta-io",
+    "url": "https://sutta.io/",
+    "kind": "m",
+    "alt": "sutta.io 原典研經的手機版首頁"
+  },
+  {
+    "name": "weiqi-kids-m",
+    "slug": "weiqi-kids",
+    "url": "https://www.weiqi.kids/",
+    "kind": "m",
+    "alt": "好棋寶寶協會的手機版首頁"
+  },
+  {
+    "name": "yao-care-m",
+    "slug": "yao-care",
+    "url": "https://www.yao.care/",
+    "kind": "m",
+    "alt": "yao.care 的手機版首頁"
+  },
+  {
+    "name": "evidencetoday-topics-t",
+    "slug": "evidencetoday",
+    "url": "https://evidencetoday.news/topics/",
+    "kind": "t",
+    "alt": "本日有據的健康專題頁"
+  },
+  {
+    "name": "sutta-topic-d",
+    "slug": "sutta-io",
+    "url": "https://sutta.io/topics/marana/",
+    "kind": "d",
+    "alt": "sutta.io 原典研經的主題頁"
+  },
+  {
+    "name": "arthurs-check",
+    "slug": "arthurs",
+    "url": "https://arthurs.tw/website-check/",
+    "kind": "stage",
+    "alt": "本站網站健檢頁：左邊填網址，右邊列出會檢查的項目",
+    "anchor": "#check-form",
+    "offset": 130,
+    "width": 1120,
+    "trim": 24,
+    "hide": ".mobile-cta"
+  },
+  {
+    "name": "arthurs-log",
+    "slug": "arthurs",
+    "url": "https://arthurs.tw/updates/",
+    "kind": "tall",
+    "alt": "本站更新紀錄裡的一筆：更新頁面、原因、發現來源、AI 協助、人工確認",
+    "width": 700,
+    "anchor": ".ledger article",
+    "offset": 28,
+    "hide": ".site-header, .mobile-cta"
+  }
+]

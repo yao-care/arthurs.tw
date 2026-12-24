@@ -1,0 +1,57 @@
+/* 全站共用的版面元件（2026-12 改版），由 BaseLayout 載入。只引用 variables.css 的 token。
+ * 主張：客戶網站的畫面是唯一的主角，介面自己只有白、灰、深青三色；顏色都從作品來。
+ * 方角的理由：畫面本身是矩形的瀏覽器視窗，框線與按鈕都跟它同一套語言。 */
+
+:root {
+  --gut: clamp(1rem, 4vw, 2rem);                              /* 版心左右留白 */
+  --bleed: max(var(--gut), calc((100vw - 90rem) / 2 + 2rem)); /* 從版心出血到視窗邊的距離 */
+}
+.wide { max-width: 90rem; margin-inline: auto; padding-inline: var(--gut); }
+.band { padding-block: clamp(2.3rem, 7vw, 6.5rem); }
+.band h2, .band h3 { margin: 0; }
+.nb { display: inline-block; }
+.band h2 .nb, .head h1 .nb { white-space: pre-wrap; }
+.txt-link { font-weight: 700; color: var(--color-primary-dark); box-shadow: inset 0 -2px 0 var(--color-accent); }
+.txt-link:hover { text-decoration: none; color: var(--color-accent-dark); }
+.section-deep .txt-link { color: var(--color-white); }
+.section-deep .txt-link:hover { color: var(--color-accent); }
+
+/* 實站畫面 */
+.screen { display: block; background: var(--color-white); border: 1px solid var(--color-line); }
+.screen-bar {
+  display: block; font-size: var(--text-xs); line-height: 1.2; color: var(--color-ink-soft);
+  padding: 0.45em 0.7em; border-bottom: 1px solid var(--color-line);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.screen img { width: 100%; height: auto; }
+.screen-m img { aspect-ratio: 390 / 700; object-fit: cover; object-position: top; }
+
+/* 可展開清單：情況、常見問題共用 */
+.fold { border-top: 1px solid var(--color-line); }
+.fold:last-of-type { border-bottom: 1px solid var(--color-line); }
+.fold summary {
+  list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto;
+  gap: 1rem; align-items: center; padding-block: 0.85rem;
+}
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary h3 { font-size: var(--text-base); line-height: 1.45; margin: 0; font-weight: 700; letter-spacing: 0; }
+.fold summary::after { content: "+"; font-size: var(--text-lg); line-height: 1; color: var(--color-accent-dark); transition: transform 0.2s; }
+.fold[open] summary::after { transform: rotate(45deg); }
+.fold summary:hover h3 { color: var(--color-primary); }
+.fold p { margin: 0 0 0.75rem; max-width: 34em; color: var(--color-ink-soft); line-height: 1.7; }
+.fold p:last-child { margin-bottom: 1.4rem; }
+
+/* 講給 AI 聽的句子：靠右的一段段訊息 */
+.asks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.asks li { margin: 0; padding: 0.8rem 1rem; line-height: 1.6; background: var(--color-white-a12); border-right: 3px solid var(--color-accent); }
+
+.photo-credit { font-size: var(--text-xs); color: var(--color-ink-soft); margin: 0.5rem 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .btn::after, .fold summary::after { transition: none; }
+}
+
+/* 320 寬時網址列與長標題不得把欄位撐出畫面 */
+.closing-grid > *, .meet-text > *, .more > *, .plain > *, .step > * { min-width: 0; }
+.urlbar .btn { white-space: normal; }

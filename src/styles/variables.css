@@ -2,7 +2,7 @@
  * 規範（團隊網站共用，同 dreamer868/folk.tw/yao.care/olderkkk）：
  * - 顏色一律在此定義：oklch 為準、hex 為 fallback；元件只准 var(--…)，不寫 hex/rgb。
  * - 字級一律 --text-* 階梯（最小 18px；內文不得小於 --text-base），禁 px 硬編字級、禁 important 宣告。
- * - 字型系統堆疊，禁外部 CDN。
+ * - 內文用系統字；標題（h1、h2、class 帶 hf 的元素）用自架的 Arthurs Heading，禁外部 CDN。
  * - RWD mobile-first，斷點只用 min-width（sm 640 / md 768 / lg 1024 / xl 1280）。
  * 守門：scripts/check-design.mjs（pnpm build 自動先跑，違規直接 fail）。
  *
@@ -15,8 +15,9 @@
   --color-primary-dark: #164a66;  /* 主色深：hover/深區塊 */
   --color-brand-deep: #10323f;    /* 最深：深色區塊底 */
   --color-accent: #c67d33;        /* 強調色：暖琥珀 */
-  --color-accent-dark: #a8681f;   /* 強調 hover */
+  --color-accent-dark: #97591a;   /* 強調 hover */
   --color-ok: #2f8256;            /* 成功/已發布 綠 */
+  --color-ok-text: #236a45;       /* 白底上的綠字（對比 4.5 以上） */
 
   --color-bg-light: #f5f7f8;      /* 冷灰白：一般區塊底 */
   --color-bg-soft: #eef2f4;       /* 稍深卡片/交錯區塊底 */
@@ -46,14 +47,14 @@
   --text-xl: 2rem;       /* 32px 段落標題 */
   --text-2xl: clamp(2rem, 1.5rem + 2vw, 2.75rem);   /* 32→44px 頁面主標 */
   --text-3xl: clamp(2.5rem, 1.8rem + 3.2vw, 4rem);  /* 40→64px Hero 大字 */
+  --text-hero: clamp(2rem, 5.5vw, 5rem);            /* 32→80px 首頁 h1，電腦上第二行剛好排滿版心 */
 
-  /* ── 字型（系統堆疊，不載外部字型） ── */
+  /* ── 字型 ── */
+  /* 標題字：LINE Seed TW ExtraBold 改名後自架（OFL 1.1，見 public/fonts/OFL.txt），建置時依用到的字現切（scripts/heading-font.mjs） */
+  --font-heading: 'Arthurs Heading', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
   --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
 
   /* ── 版面 ── */
-  --radius: 0.75rem;
-  --radius-sm: 0.5rem;
-  --maxw: 72rem;
   --maxw-prose: 46rem;
 }
 
@@ -63,8 +64,9 @@
     --color-primary-dark: oklch(0.39 0.078 235);
     --color-brand-deep: oklch(0.29 0.055 232);
     --color-accent: oklch(0.68 0.12 62);
-    --color-accent-dark: oklch(0.59 0.115 58);
+    --color-accent-dark: oklch(0.53 0.11 58);
     --color-ok: oklch(0.56 0.11 152);
+    --color-ok-text: oklch(0.47 0.1 152);
 
     --color-bg-light: oklch(0.972 0.004 220);
     --color-bg-soft: oklch(0.95 0.007 220);

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHead from "../../components/PageHead.astro";
 import { SITE } from "../../lib/site";
 import { breadcrumbSchema } from "../../lib/seo";
 const schemas = [breadcrumbSchema([{ name: "首頁", path: "/" }, { name: "網站健檢", path: "/website-check/" }])];
@@ -53,83 +54,92 @@ const selfChecks = [
 ];
 ---
 <BaseLayout title="網站健檢" description="附 10 項不用懂技術、自己就能做的網站檢查：搜得到嗎、AI 認得你嗎、手機上看正常嗎。查完把網址傳給我，我再幫你看深一層。填表送出或加 LINE 都可以。" schemas={schemas}>
-  <section class="page-head">
-    <div class="container">
-      <p class="breadcrumb"><a href="/">首頁</a> ／ 網站健檢</p>
-      <h1>把現在的網站網址傳給我，我先幫你看看問題在哪裡。</h1>
-      <p class="lede">先不用決定要不要重做網站。看完再決定也不遲。</p>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container">
-      <div class="grid grid-2">
-        <div class="card">
-          <form id="check-form">
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
-            <h2 style="font-size: var(--text-lg); margin-top: 0;">填三格就能送出</h2>
-            <p class="muted" style="margin: 0.35rem 0 1rem;">有網站的話，把網址一起貼上來；還沒有網站也可以先問。</p>
-            <div class="field"><label for="url">現有網站網址（還沒有可不填）</label><input id="url" name="現有網站網址" placeholder="https://" inputmode="url" autocomplete="url" autocapitalize="none" /></div>
-            <div class="field"><label for="company">公司名稱</label><input id="company" name="公司名稱" autocomplete="organization" required /></div>
-            <div class="field"><label for="contact">聯絡人</label><input id="contact" name="聯絡人" autocomplete="name" required /></div>
-            <div class="field"><label for="phone">聯絡方式（電話或 Email）</label><input id="phone" name="聯絡方式" required /></div>
-            <details style="margin-bottom: 1rem;">
-              <summary style="cursor: pointer; padding: 0.5rem 0;">想多說一點再打開（可不填）</summary>
-              <div class="field" style="margin-top: 0.75rem;"><label for="problem">最想解決的問題</label><textarea id="problem" name="最想解決的問題"></textarea></div>
-              <div class="field"><label for="industry">公司產業</label><input id="industry" name="公司產業" /></div>
-              <div class="field">
-                <label for="ai">是否已有 ChatGPT 或其他 AI 訂閱</label>
-                <select id="ai" name="是否已有AI訂閱"><option value="">請選擇</option><option>已有</option><option>沒有</option><option>不確定</option></select>
-              </div>
-              <div class="field"><label for="note">其他補充</label><textarea id="note" name="其他補充"></textarea></div>
-            </details>
-            <button id="submit-btn" type="submit" class="btn btn-primary" style="width: 100%;">送出網站網址</button>
-            <p id="form-note" class="fs-xs muted" role="status" style="margin-top: 0.75rem;"></p>
-          </form>
-        </div>
-        <div>
-          <h2 style="font-size: var(--text-lg);">我們會先看這幾件事</h2>
-          <ul class="check-list" style="margin-top: 1rem;">{checks.map((c) => <li>{c}</li>)}</ul>
-          <p class="muted" style="margin-top: 1.5rem;">
-            收到你的網站網址後，我們會先看內容新不新、Google 搜不搜得到、AI 讀不讀得懂、後續好不好維護，抓出現在最值得改善的地方。
-          </p>
-          <div class="card" style="margin-top: 1.5rem;">
-            <h3 style="font-size: var(--text-lg); margin-top: 0;">不想填表？直接聯絡也可以</h3>
-            <p class="muted" style="margin-top: 0.5rem;">把公司名稱與現在的網站網址傳給我就好。</p>
-            <p class="btn-row" style="margin-top: 0.75rem;">
-              {SITE.line && <a href={SITE.line} class="btn btn-primary" target="_blank" rel="noopener">加 LINE 傳網址</a>}
-              {SITE.email && <a href={`mailto:${SITE.email}`} class="btn btn-secondary">寄 Email</a>}
-            </p>
+  <PageHead stack>
+    <Fragment slot="crumbs"><a href="/">首頁</a> ／ 網站健檢</Fragment>
+    <h1><span class="nb">把現在的網站網址傳給我，</span><span class="nb">我先幫你看看</span><span class="nb">問題在哪裡。</span></h1>
+    <p slot="side">先不用決定要不要重做網站。看完再決定也不遲。</p>
+  </PageHead>
+
+  <section class="band check-top">
+    <div class="wide check">
+      <form id="check-form">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+        <h2>填三格就能送出</h2>
+        <p>有網站的話，把網址一起貼上來；還沒有網站也可以先問。</p>
+        <div class="field field-url"><label for="url">現有網站網址（還沒有可不填）</label><input id="url" name="現有網站網址" placeholder="https://" inputmode="url" autocomplete="url" autocapitalize="none" /></div>
+        <div class="field"><label for="company">公司名稱</label><input id="company" name="公司名稱" autocomplete="organization" required /></div>
+        <div class="field"><label for="contact">聯絡人</label><input id="contact" name="聯絡人" autocomplete="name" required /></div>
+        <div class="field"><label for="phone">聯絡方式（電話或 Email）</label><input id="phone" name="聯絡方式" required /></div>
+        <details class="check-more">
+          <summary>想多說一點再打開（可不填）</summary>
+          <div class="field"><label for="problem">最想解決的問題</label><textarea id="problem" name="最想解決的問題"></textarea></div>
+          <div class="field"><label for="industry">公司產業</label><input id="industry" name="公司產業" /></div>
+          <div class="field">
+            <label for="ai">是否已有 ChatGPT 或其他 AI 訂閱</label>
+            <select id="ai" name="是否已有AI訂閱"><option value="">請選擇</option><option>已有</option><option>沒有</option><option>不確定</option></select>
           </div>
+          <div class="field"><label for="note">其他補充</label><textarea id="note" name="其他補充"></textarea></div>
+        </details>
+        <button id="submit-btn" type="submit" class="btn btn-primary">送出網站網址</button>
+        <p id="form-note" role="status"></p>
+      </form>
+      <div class="check-side">
+        <h2>我們會先看這幾件事</h2>
+        <ul class="rows">{checks.map((c) => <li>{c}</li>)}</ul>
+        <p>收到你的網站網址後，我們會先看內容新不新、Google 搜不搜得到、AI 讀不讀得懂、後續好不好維護，抓出現在最值得改善的地方。</p>
+        <div class="check-direct">
+          <h3>不想填表？直接聯絡也可以</h3>
+          <p>把公司名稱與現在的網站網址傳給我就好。</p>
+          <p class="btn-row">
+            {SITE.line && <a href={SITE.line} class="btn btn-primary" target="_blank" rel="noopener">加 LINE 傳網址</a>}
+            {SITE.email && <a href={`mailto:${SITE.email}`} class="btn btn-secondary">寄 Email</a>}
+          </p>
         </div>
       </div>
     </div>
   </section>
-  <section class="section section-soft" id="self-check">
-    <div class="container">
-      <span class="eyebrow">自己先查</span>
-      <h2 class="section-title">網站健檢清單：這幾件事你自己就能查</h2>
-      <p class="lede">不用工具，不用懂技術，每件花一兩分鐘。查完你大概就知道自己的網站卡在哪。</p>
-      <ol class="flow" style="margin-top: 2rem;">
+
+  <section class="band section-soft" id="self-check">
+    <div class="wide selfcheck">
+      <div class="selfcheck-head">
+        <h2><span class="nb">網站健檢清單：</span><span class="nb">這幾件事</span><span class="nb">你自己就能查</span></h2>
+        <p>不用工具，不用懂技術，每件花一兩分鐘。查完你大概就知道自己的網站卡在哪。</p>
+      </div>
+      <ol>
         {selfChecks.map((c) => (
           <li>
-            <strong>{c.t}</strong>
-            <p class="muted" style="margin: 0.35rem 0 0;">{c.d}</p>
+            <h3>{c.t}</h3>
+            <p set:html={c.d} />
           </li>
         ))}
       </ol>
-      <p class="muted" style="margin-top: 1.5rem; max-width: var(--maxw-prose);">
-        先說清楚：這些檢查看的是症狀，不是原因。中了幾項不代表非重做網站不可，也沒有改了就保證排名這回事。但查完如果有中，把網址傳給我，我幫你看深一層：問題出在內容、結構，還是根本沒被 Google 和 AI 讀到。已經用檢測工具測過、拿到一個分數的話，那個分數實際在算什麼、哪些真的該修，<a href="/articles/what-seo-score-tools-really-tell-you/">這篇說明</a>。還在猶豫要花時間做 SEO、還是乾脆下廣告比較快，<a href="/articles/seo-or-ads/">這篇</a>講兩者的差別跟怎麼選。
-      </p>
-      <p class="btn-row" style="margin-top: 1rem;">
-        <a href="#check-form" class="btn btn-primary">把網址傳給我</a>
-        {SITE.line && <a href={SITE.line} class="btn btn-secondary" target="_blank" rel="noopener">用 LINE 傳也可以</a>}
-      </p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wide plain-2">
+      <h2>查完如果有中</h2>
+      <div>
+        <p>先說清楚：這些檢查看的是症狀，不是原因。中了幾項不代表非重做網站不可，也沒有改了就保證排名這回事。但查完如果有中，把網址傳給我，我幫你看深一層：問題出在內容、結構，還是根本沒被 Google 和 AI 讀到。</p>
+        <p>已經用檢測工具測過、拿到一個分數的話，那個分數實際在算什麼、哪些真的該修，<a class="txt-link" href="/articles/what-seo-score-tools-really-tell-you/">這篇說明</a>。還在猶豫要花時間做 SEO、還是乾脆下廣告比較快，<a class="txt-link" href="/articles/seo-or-ads/">這篇</a>講兩者的差別跟怎麼選。</p>
+        <p class="btn-row">
+          <a href="#check-form" class="btn btn-primary">把網址傳給我</a>
+          {SITE.line && <a href={SITE.line} class="btn btn-secondary" target="_blank" rel="noopener">用 LINE 傳也可以</a>}
+        </p>
+      </div>
     </div>
   </section>
   <script is:inline define:vars={{ email: SITE.email, line: SITE.line }}>
     const form = document.getElementById("check-form");
     const note = document.getElementById("form-note");
     const btn = document.getElementById("submit-btn");
+    // 首頁與服務頁的網址列會把訪客剛打的網址帶過來，不用再打一次。
+    // 走 sessionStorage 不走網址參數：客戶網址不進 GA 的 page_location，也不產生帶參數的頁面。
+    try {
+      const typed = sessionStorage.getItem("arthurs_check_url");
+      if (typed && !form.url.value) form.url.value = typed;
+      sessionStorage.removeItem("arthurs_check_url");
+    } catch (err) {}
     const endpoint = "https://formsubmit.co/ajax/" + email;
     form.addEventListener("submit", async (e) => {
       e.preventDefault();

@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Cta from "../../components/Cta.astro";
+import PageHead from "../../components/PageHead.astro";
+import Closing from "../../components/Closing.astro";
+import Screen from "../../components/Screen.astro";
 import { breadcrumbSchema } from "../../lib/seo";
 
 const schemas = [breadcrumbSchema([
@@ -32,132 +34,93 @@ const HOWTO = "按下去，問題會複製到你的剪貼簿，ChatGPT 開在新
   description="現在的人直接問 ChatGPT 找廠商。這頁讓你自己動手問：先看 AI 怎麼主動推薦一家台中的整骨工作室，再輸入你的公司名，看它怎麼講你。"
   schemas={schemas}
 >
-  <section class="page-head">
-    <div class="container">
-      <p class="breadcrumb"><a href="/">首頁</a> ／ AI 認得你嗎</p>
-      <h1>現在的人問 AI 找廠商。<br />它推薦得出你嗎？</h1>
-      <p class="lede">
-        別聽我說，自己問。下面的問題都幫你寫好了，按一下就複製並開啟你自己的 ChatGPT，答案是它當場給你的。
-      </p>
-    </div>
-  </section>
+  <PageHead stack>
+    <Fragment slot="crumbs"><a href="/">首頁</a> ／ AI 認得你嗎</Fragment>
+    <h1>現在的人問 AI 找廠商。<br />它推薦得出你嗎？</h1>
+    <p slot="side">別聽我說，自己問。下面的問題都幫你寫好了，按一下就複製並開啟你自己的 ChatGPT，答案是它當場給你的。</p>
+  </PageHead>
 
-  <section class="section">
-    <div class="container">
-      <span class="eyebrow">先看做對的樣子</span>
-      <h2 class="section-title">一家台中的整骨工作室，AI 主動把它排第一。</h2>
-      <div class="card" style="margin-top: 2rem;">
-        <p>
-          <a href={DEMO.url} rel="noopener">{DEMO.name}</a> 是一家在台中西屯的小店，不是什麼大品牌。
-          但當有人請 AI 推薦這一類服務，它會被主動點名，還附得出地址、時段與特色。
-        </p>
-        <p class="fs-xs muted" style="margin-top: 1rem;">{HOWTO}</p>
-
-        <div class="ask-item" style="margin-top: 1.5rem;">
-          <p class="ask-label">客戶會這樣問</p>
-          <p class="ask-q">{DEMO.buyerAsk}</p>
-          <a href={ask(DEMO.buyerAsk)} data-copy={DEMO.buyerAsk} class="btn btn-primary" target="_blank" rel="noopener">
-            複製問題並打開 ChatGPT
-          </a>
-        </div>
-        <div class="ask-item">
-          <p class="ask-label">指名問這家店</p>
-          <p class="ask-q">{DEMO.nameAsk}</p>
-          <a href={ask(DEMO.nameAsk)} data-copy={DEMO.nameAsk} class="btn btn-secondary" target="_blank" rel="noopener">
-            複製問題並打開 ChatGPT
-          </a>
-        </div>
-
-        <p class="fs-xs muted" style="margin-top: 1.5rem;">
-          AI 的回答每次不完全一樣，也可能隨時改變，這是它的本質。這裡不是保證誰一定被推薦，是讓你看見「被 AI 講得出來」長什麼樣子。
-        </p>
-      </div>
-
-      <div class="card" style="margin-top: 2rem;">
-        <h3>不只 ChatGPT，Google 也開始這樣回答</h3>
-        <p>
-          2026-07-28 我在 Google 的 AI 模式問了一個問題：台灣有沒有公司在做老藥新用。
-          老藥新用是把已經上市的舊藥拿去治別的病，領域很窄。
-          它列出三個對象：一家上市公司的子公司、工研院的平台，還有一個規模小很多的網站。三個並排，沒有分大小。
-        </p>
-        <p style="margin-top: 1rem;">
-          那個小網站是我經手的，跟你現在看的這個網站同一個經營者，我把話說在前面。我拿它當例子，是因為它每一步做了什麼我都知道，可以拆開來給你看。
-        </p>
-
-        <div class="ask-item" style="margin-top: 1.5rem;">
-          <p class="ask-label">當天問的問題</p>
-          <p class="ask-q">台灣有做老藥新用報告的公司嗎？</p>
-        </div>
-
-        <p class="fs-xs muted" style="margin-top: 1rem;">
-          這題我沒有做成按鈕。Google 沒有能直接把問題帶進去的網址，你把上面那句貼到 Google 搜尋就看得到。
-        </p>
-        <p style="margin-top: 1.5rem;">
-          <a href="/articles/how-ai-decides-who-to-recommend/">那三家為什麼被挑中，我拆給你看</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-soft">
-    <div class="container">
-      <span class="eyebrow">換你了</span>
-      <h2 class="section-title">輸入你的公司名，去問問看它認不認得你。</h2>
-      <p class="prose" style="margin-top: 1rem;">
-        打上你的公司全名（有地區、行業更準），下面兩個問題會跟著改。我們看不到你打了什麼，也不會留下紀錄。
-      </p>
-      <div class="card" style="margin-top: 2rem;">
-        <div class="field">
+  <section class="band section-deep">
+    <div class="wide try">
+      <div>
+        <h2><span class="nb">輸入你的公司名，</span><span class="nb">去問問看</span><span class="nb">它認不認得你。</span></h2>
+        <p>打上你的公司全名（有地區、行業更準），下面兩個問題會跟著改。我們看不到你打了什麼，也不會留下紀錄。</p>
+        <div class="try-name">
           <label for="company">你的公司名稱</label>
           <input id="company" name="company" type="text" autocomplete="organization"
-                 placeholder="例如：某某企業有限公司（台中，金屬加工）" />
+                 placeholder="某某企業有限公司（台中，金屬加工）" />
         </div>
-        <p class="fs-xs muted">{HOWTO}</p>
-
-        <div class="ask-item" style="margin-top: 1.5rem;">
-          <p class="ask-label">它認得你嗎</p>
+        <p class="small">{HOWTO}</p>
+      </div>
+      <div class="asking">
+        <div>
+          <h3>它認得你嗎</h3>
           <p class="ask-q" id="q-name">介紹一下這家公司</p>
-          <a id="ask-name" href={ask("介紹一下這家公司")} data-copy="介紹一下這家公司" class="btn btn-primary" target="_blank" rel="noopener">
-            複製問題並打開 ChatGPT
-          </a>
+          <a id="ask-name" href={ask("介紹一下這家公司")} data-copy="介紹一下這家公司" class="btn btn-primary" target="_blank" rel="noopener">複製問題並打開 ChatGPT</a>
         </div>
-        <div class="ask-item">
-          <p class="ask-label">客戶沒指名時，它推薦誰</p>
+        <div>
+          <h3>客戶沒指名時，它推薦誰</h3>
           <p class="ask-q" id="q-buyer">推薦幾家廠商</p>
-          <a id="ask-buyer" href={ask("推薦幾家廠商")} data-copy="推薦幾家廠商" class="btn btn-secondary" target="_blank" rel="noopener">
-            複製問題並打開 ChatGPT
-          </a>
+          <a id="ask-buyer" href={ask("推薦幾家廠商")} data-copy="推薦幾家廠商" class="btn btn-secondary" target="_blank" rel="noopener">複製問題並打開 ChatGPT</a>
         </div>
-
-        <p class="fs-xs muted" style="margin-top: 1.5rem;">
-          沒填也能按，只是問得不準。第二題是重點：客戶不會指名找你，他們是問「推薦一家做這行的」。
-        </p>
+        <p class="small">沒填也能按，只是問得不準。第二題是重點：客戶不會指名找你，他們是問「推薦一家做這行的」。</p>
       </div>
     </div>
   </section>
 
-  <section class="section section-deep">
-    <div class="container prose mx-auto">
-      <span class="eyebrow">看到結果之後</span>
-      <h2 class="section-title">如果它講不出你，或推薦了別人。</h2>
-      <p style="margin-top: 1.5rem;">
-        那不是你的錯，也不是無解。AI 講得出一家公司，靠的是網路上關於它的資料夠完整、夠新、講得夠清楚；被推薦給不認識你的人，還要看有沒有別人談過你。這兩件事都能一步一步補。
-      </p>
-      <p style="margin-top: 1rem;">
-        我不會跟你保證做完就一定被 AI 推薦，沒有人能保證那件事。我能做的是把你該有的資料做齊、做對，讓你不會因為「網路上根本沒有你」而被漏掉。
-      </p>
-      <p style="margin-top: 1rem;">
-        具體該補哪三件事，<a href="/articles/how-to-get-chatgpt-to-mention-you/">這篇拆給你看</a>。
-      </p>
-      <p style="margin-top: 1rem;">
-        把你現在的網站網址傳給我，我先看看問題在哪。
-      </p>
-      <p class="btn-row" style="margin-top: 2rem;">
-        <Cta />
-        <a href="/how-it-works/" class="btn btn-secondary">看 AI 怎麼做</a>
-      </p>
+  <section class="band">
+    <div class="wide demo">
+      <Screen name="olderkkk-m" />
+      <div>
+        <h2><span class="nb">一家台中的整骨工作室，</span><span class="nb">AI 主動把它排第一。</span></h2>
+        <p><a class="txt-link" href={DEMO.url} rel="noopener">{DEMO.name}</a> 是一家在台中西屯的小店，不是什麼大品牌。但當有人請 AI 推薦這一類服務，它會被主動點名，還附得出地址、時段與特色。</p>
+        <div class="asking">
+          <div>
+            <h3>客戶會這樣問</h3>
+            <p class="ask-q">{DEMO.buyerAsk}</p>
+            <a href={ask(DEMO.buyerAsk)} data-copy={DEMO.buyerAsk} class="btn btn-primary" target="_blank" rel="noopener">複製問題並打開 ChatGPT</a>
+          </div>
+          <div>
+            <h3>指名問這家店</h3>
+            <p class="ask-q">{DEMO.nameAsk}</p>
+            <a href={ask(DEMO.nameAsk)} data-copy={DEMO.nameAsk} class="btn btn-secondary" target="_blank" rel="noopener">複製問題並打開 ChatGPT</a>
+          </div>
+        </div>
+        <p class="small">AI 的回答每次不完全一樣，也可能隨時改變，這是它的本質。這裡不是保證誰一定被推薦，是讓你看見「被 AI 講得出來」長什麼樣子。</p>
+      </div>
     </div>
   </section>
+
+  <section class="band section-soft">
+    <div class="wide google">
+      <div>
+        <h2><span class="nb">不只 ChatGPT，</span><span class="nb">Google 也開始</span><span class="nb">這樣回答</span></h2>
+        <p>2026-07-28 我在 Google 的 AI 模式問了一個問題：台灣有沒有公司在做老藥新用。老藥新用是把已經上市的舊藥拿去治別的病，領域很窄。它列出三個對象：一家上市公司的子公司、工研院的平台，還有一個規模小很多的網站。三個並排，沒有分大小。</p>
+        <p>那個小網站是我經手的，跟你現在看的這個網站同一個經營者，我把話說在前面。我拿它當例子，是因為它每一步做了什麼我都知道，可以拆開來給你看。</p>
+        <h3>當天問的問題</h3>
+        <p class="ask-q">台灣有做老藥新用報告的公司嗎？</p>
+        <p class="small">這題我沒有做成按鈕。Google 沒有能直接把問題帶進去的網址，你把上面那句貼到 Google 搜尋就看得到。</p>
+        <p><a class="txt-link" href="/articles/how-ai-decides-who-to-recommend/">那三家為什麼被挑中，我拆給你看</a></p>
+      </div>
+      <figure>
+        <img src="/images/2026-07-28-google-ai-mode-drug-repurposing.jpg" width="1440" height="1354" loading="lazy" decoding="async" alt="2026-07-28 在 Google AI 模式問「台灣有做老藥新用報告的公司嗎？」的回答畫面，三個對象並列" />
+        <figcaption>當天的畫面，2026-07-28 截圖</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wide plain-2">
+      <h2><span class="nb">如果它講不出你，</span><span class="nb">或推薦了別人。</span></h2>
+      <div>
+        <p>那不是你的錯，也不是無解。AI 講得出一家公司，靠的是網路上關於它的資料夠完整、夠新、講得夠清楚；被推薦給不認識你的人，還要看有沒有別人談過你。這兩件事都能一步一步補。</p>
+        <p>我不會跟你保證做完就一定被 AI 推薦，沒有人能保證那件事。我能做的是把你該有的資料做齊、做對，讓你不會因為「網路上根本沒有你」而被漏掉。</p>
+        <p>具體該補哪三件事，<a class="txt-link" href="/articles/how-to-get-chatgpt-to-mention-you/">這篇拆給你看</a>。</p>
+        <p class="btn-row"><a href="/how-it-works/" class="btn btn-secondary">看 AI 怎麼做</a></p>
+      </div>
+    </div>
+  </section>
+  <Closing cta="ai-check" />
 </BaseLayout>
 
 <script>

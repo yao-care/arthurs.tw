@@ -1,83 +1,75 @@
 #!/usr/bin/env node
-// 產生 /cases/ 用的實站截圖（public/images/cases/<slug>.webp）。
+// 產生 /cases/ 與案例內頁用的實站截圖（public/images/cases/）。
+//   <slug>.webp      首頁，1440 寬；<slug>-800.webp 給手機與小格
+//   <slug>-deep.webp 代表內頁，800 寬，插在案例內文對應段落
 //
-// 為什麼是截圖不是示意圖（2026-08-26）：案例頁不得放任何非真實的圖。這裡抓的是各站
-// 首頁當下的實際畫面，1280x800 視窗、縮到 800 寬、webp q80，一張約 16-45KB。
+// 為什麼是截圖不是示意圖（2026-08-26）：案例頁不得放任何非真實的圖，抓的是各站當下的實際畫面。
+// 網站改版後要重跑，否則圖會跟實站對不起來。拍壞的保留舊圖。
 //
-// 用法：node scripts/case-shots.mjs
-// 相依：playwright 與 sharp 都不在本 repo 的相依裡，走絕對路徑借用主機上既有的安裝。
-// 網站改版後要重跑，否則卡片上的圖會跟實站對不起來。
+// 用法：node scripts/case-shots.mjs [只重拍的檔名…]，例如 folk folk-deep
+// 本站改版上線前要先拍新畫面：SELF=http://127.0.0.1:4401 node scripts/case-shots.mjs arthurs arthurs-deep
+// 相依：playwright 借用主機上 seo-ops 既有的安裝，sharp 用本 repo 的。
+import pw from "/mnt/yao-care/seo-ops/node_modules/playwright/index.js";
+import { createRequire } from "node:module";
+import { readdirSync } from "node:fs";
+import { resolve } from "node:path";
+const root = resolve(import.meta.dirname, "..");
+const pnpm = resolve(root, "node_modules/.pnpm");
+const sharp = createRequire(resolve(pnpm, readdirSync(pnpm).find((d) => d.startsWith("sharp@")), "node_modules/sharp/package.json"))("sharp");
+const OUT = resolve(root, "public/images/cases");
+const SELF = process.env.SELF ?? "https://arthurs.tw";
 
-import pw from '/mnt/yao-care/seo-ops/node_modules/playwright/index.js';
-const { chromium } = pw;
-import sharpPkg from '/mnt/yao-care/arthurs.tw/node_modules/.pnpm/sharp@0.34.5/node_modules/sharp/lib/index.js';
-const sharp = sharpPkg.default || sharpPkg;
-import fs from 'node:fs';
-const OUT='/mnt/yao-care/arthurs.tw/public/images/cases';
-fs.mkdirSync(OUT,{recursive:true});
-const sites=[
- ['arthurs','https://arthurs.tw/'],
- ['evidencetoday','https://evidencetoday.news/'],
- ['yao-care','https://www.yao.care/'],
- ['crin-healthcare','https://crinhealthcare.org/'],
- ['dreamer868','https://www.dreamer868.com/'],
- ['appi-news','https://appi.news/'],
- ['weiqi-kids','https://www.weiqi.kids/'],
- ['folk','https://folk.tw/'],
- ['sutta-io','https://sutta.io/'],
- ['olderkkk','https://www.olderkkk.com/'],
- ['vuko','https://www.vuko.life/'],
- ['twdro','https://twdro.net/'],
-];
-const b=await chromium.launch();
-for(const [slug,url] of sites){
-  const p=await b.newPage({viewport:{width:1280,height:800},deviceScaleFactor:1});
-  try{
-    await p.goto(url,{waitUntil:'networkidle',timeout:45000});
-    await p.waitForTimeout(1200);
-    const buf=await p.screenshot();
-    const info=await sharp(buf).resize(800).webp({quality:80}).toFile(`${OUT}/${slug}.webp`);
-    console.log(`✓ ${slug.padEnd(18)} ${info.width}x${info.height} ${(info.size/1024).toFixed(0)}KB`);
-  }catch(e){ console.log(`✗ ${slug.padEnd(18)} ${e.message.slice(0,70)}`); }
-  await p.close();
-}
-await b.close();
-
-
-// ── 第二批：各案例的「代表內頁」截圖（<slug>-deep.webp），插在案例內文對應段落 ──
-// 為什麼要捲到指定文字：代表內頁的重點常在頁面下方（例如 yao.care 的「透明度：各國差異與限制」
-// 章節），直接截頂端只會拍到頁首，圖就跟旁邊那段文字對不起來。第三欄是要捲到的文字，null 代表截頂端。
-// 錨點要挑得夠精確：先前用「透明度」會命中頁面標題而不是那個章節，改用「各國差異與限制」才對。
-const deepList = [
-  ['yao-care',        'https://www.yao.care/medical/txgnn/methodology/',                                    '各國差異與限制'],
-  ['vuko',            'https://www.vuko.life/guides/binaural-beats-for-sleep.html',                          '參考'],
-  ['twdro',           'https://twdro.net/rules/compare/',                                                    '比較'],
-  ['sutta-io',        'https://sutta.io/topics/marana/',                                                     null],
-  ['folk',            'https://folk.tw/deities/mazu',                                                        '來源'],
-  ['dreamer868',      'https://www.dreamer868.com/articles/family-story-42/',                                '化名'],
-  ['appi-news',       'https://appi.news/articles/taiwan-health-data-why-now/',                              '風險與限制'],
-  ['evidencetoday',   'https://evidencetoday.news/articles/autonomic-nervous-dysfunction-anxiety-guide/',    '參考'],
-  ['crin-healthcare', 'https://crinhealthcare.org/case-studies/ndmc-kaohsiung/',                             '成果'],
-  ['olderkkk',        'https://www.olderkkk.com/method/',                                                    '就醫'],
-  ['arthurs',         'https://arthurs.tw/updates/',                                                         null],
+// 第三欄是要捲到的文字：代表內頁的重點常在頁面下方，直接截頂端只會拍到頁首，圖就跟旁邊的文字對不起來。
+// 錨點要挑得夠精確，例如 yao.care 用「透明度」會命中頁面標題，要用「各國差異與限制」。沒有就截頂端。
+const shots = [
+  ["arthurs", `${SELF}/`],
+  ["evidencetoday", "https://evidencetoday.news/"],
+  ["yao-care", "https://www.yao.care/"],
+  ["crin-healthcare", "https://crinhealthcare.org/"],
+  ["dreamer868", "https://www.dreamer868.com/"],
+  ["appi-news", "https://appi.news/"],
+  ["weiqi-kids", "https://www.weiqi.kids/"],
+  ["folk", "https://folk.tw/"],
+  ["sutta-io", "https://sutta.io/"],
+  ["olderkkk", "https://www.olderkkk.com/"],
+  ["vuko", "https://www.vuko.life/"],
+  ["twdro", "https://twdro.net/"],
+  ["yao-care-deep", "https://www.yao.care/medical/txgnn/methodology/", "各國差異與限制"],
+  ["vuko-deep", "https://www.vuko.life/guides/binaural-beats-for-sleep.html", "參考"],
+  ["twdro-deep", "https://twdro.net/rules/compare/", "比較"],
+  ["sutta-io-deep", "https://sutta.io/topics/marana/"],
+  ["folk-deep", "https://folk.tw/deities/mazu", "來源"],
+  ["dreamer868-deep", "https://www.dreamer868.com/articles/family-story-42/", "化名"],
+  ["appi-news-deep", "https://appi.news/articles/taiwan-health-data-why-now/", "風險與限制"],
+  ["evidencetoday-deep", "https://evidencetoday.news/articles/autonomic-nervous-dysfunction-anxiety-guide/", "參考"],
+  ["crin-healthcare-deep", "https://crinhealthcare.org/case-studies/ndmc-kaohsiung/", "成果"],
+  ["olderkkk-deep", "https://www.olderkkk.com/method/", "就醫"],
+  ["arthurs-deep", `${SELF}/updates/`],
   // weiqi-kids 沒有代表內頁，只有首圖，內文不插圖。
 ];
-
-const b2 = await chromium.launch();
-for (const [slug, url, anchor] of deepList) {
-  const p = await b2.newPage({ viewport: { width: 1280, height: 800 } });
+const only = process.argv.slice(2);
+const browser = await pw.chromium.launch();
+let failed = 0;
+for (const [name, url, anchor] of shots.filter(([n]) => !only.length || only.includes(n))) {
+  const deep = name.endsWith("-deep");
+  const ctx = await browser.newContext({ viewport: deep ? { width: 1280, height: 800 } : { width: 1440, height: 900 }, locale: "zh-TW" });
+  // 巡拍不得灌進各站的流量統計。
+  await ctx.route(/google-analytics|googletagmanager|doubleclick|clarity\.ms|facebook\.net/, (r) => r.abort());
+  const p = await ctx.newPage();
   try {
-    await p.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
-    let where = '頂端';
+    const res = await p.goto(url, { waitUntil: "load", timeout: 60000 });
+    if (!res.ok()) throw new Error(`HTTP ${res.status()}`);
+    await p.waitForTimeout(2500);
     if (anchor) {
       const el = p.locator(`text=${anchor}`).first();
-      if (await el.count()) { await el.scrollIntoViewIfNeeded(); await p.waitForTimeout(600); where = `捲到「${anchor}」`; }
+      if (await el.count()) { await el.scrollIntoViewIfNeeded(); await p.waitForTimeout(1200); }
     }
-    await p.waitForTimeout(800);
-    const buf = await p.screenshot();
-    const i = await sharp(buf).resize(800).webp({ quality: 80 }).toFile(`${OUT}/${slug}-deep.webp`);
-    console.log(`\u2713 ${slug.padEnd(17)} ${(i.size / 1024).toFixed(0)}KB  ${where}`);
-  } catch (e) { console.log(`\u2717 ${slug.padEnd(17)} ${e.message.slice(0, 60)}`); }
-  await p.close();
+    const png = await p.screenshot({ timeout: 60000 });
+    const info = await sharp(png).resize(deep ? 800 : 1440).webp({ quality: 80 }).toFile(`${OUT}/${name}.webp`);
+    if (!deep) await sharp(png).resize(800).webp({ quality: 78 }).toFile(`${OUT}/${name}-800.webp`);
+    console.log(`ok ${name} ${info.width}x${info.height} ${Math.round(info.size / 1024)}KB`);
+  } catch (e) { failed++; console.log(`失敗（保留舊圖）${name} ${e.message.slice(0, 80)}`); }
+  await ctx.close();
 }
-await b2.close();
+await browser.close();
+process.exitCode = failed ? 1 : 0;

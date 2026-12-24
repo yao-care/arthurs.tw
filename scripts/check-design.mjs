@@ -5,6 +5,7 @@
 // 2. 顏色（hex / rgb() / hsl()）只准出現在 src/styles/variables.css
 // 3. 禁 !important
 // 4. 禁外部 CDN（fonts.googleapis / cdnjs / unpkg / jsdelivr）
+// 5. --font-heading 只准用在 h1、h2 與 .hf（標題字型依這三種元素的字現切，別處用會缺字，見 scripts/heading-font.mjs）
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, extname, relative } from "node:path";
 
@@ -34,6 +35,8 @@ function scan(file) {
       violations.push(`${loc} 禁用 !important: ${line.trim()}`);
     if (/(fonts\.googleapis|fonts\.gstatic|cdnjs\.cloudflare|unpkg\.com|cdn\.jsdelivr)/.test(line))
       violations.push(`${loc} 外部 CDN（字型/資源一律自託管或系統堆疊）: ${line.trim()}`);
+    if (!isTokenFile && /var\(--font-heading\)/.test(line) && !/^h1, h2, \.hf \{/.test(line))
+      violations.push(`${loc} 標題字型只能用在 h1、h2、.hf（改成在元素加 class="hf"）: ${line.trim()}`);
   });
 }
 

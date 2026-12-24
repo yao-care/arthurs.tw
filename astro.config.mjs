@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { readdirSync, readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
+import headingFont from './scripts/heading-font.mjs';
 
 // sitemap 的 lastmod 來源。2026-08-02 補：原本整份 sitemap 一個 lastmod 都沒有，
 // 只給 changefreq 與 priority，而 Google 公開說過那兩個它不看，lastmod 才是它排爬取順序的依據。
@@ -47,6 +48,7 @@ export default defineConfig({
   compressHTML: true,
   build: { format: 'directory' },
   integrations: [
+    headingFont(),
     sitemap({
       // 表單成功頁是轉換流程，不是搜尋內容；不要讓它佔 sitemap 的索引配額。
       filter(page) {

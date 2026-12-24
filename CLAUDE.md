@@ -1,6 +1,6 @@
 # arthurs.tw — 維運手冊
 
-AI 網站銷售漏斗站。**核心商品＝一次性顧問服務**（含用 AI 建站＋交接＋帶你上手；**沒有月費**）。定位（2026-07-26 老闆改口徑，`site.ts` 的 `POSITIONING`）：「AI 這波，人人都用得上。你看不懂、沒空管網站也沒關係，把網站交給我。」原本的「大家都能享受 AI 紅利」被文案守門判為浮誇口號而換掉（2026-08-01 實查：全站已無「AI 紅利」字樣，原註記說 about/service/index 等處仍留舊說法已過時）——**不是**便宜的按頁建站/網頁外包，別把它寫成「建站費/按頁數計費」。**網站本身即服務的活體示範**（用同一套方式建置、由 AI 持續協助更新內容）。
+AI 網站銷售漏斗站。**核心商品＝一次性顧問服務**（含用 AI 建站＋交接＋帶你上手；**沒有月費**）。定位（`site.ts` 的 `POSITIONING`；2026-12-24 老闆拿掉口號「AI 這波，人人都用得上」，同時拿掉的還有「你不孤單」「你做這行幾十年的本事」與品牌名 A·R·T·H·U·R 拆字，**別再寫回來**）：「看不懂 AI、沒空管網站，都可以把網站交給我。」原本的「大家都能享受 AI 紅利」被文案守門判為浮誇口號而換掉（2026-08-01 實查：全站已無「AI 紅利」字樣，原註記說 about/service/index 等處仍留舊說法已過時）——**不是**便宜的按頁建站/網頁外包，別把它寫成「建站費/按頁數計費」。**網站本身即服務的活體示範**（用同一套方式建置、由 AI 持續協助更新內容）。
 
 > 💰 **價格政策（2026-07-21 老闆定案，取代先前的固定定價）**：**全站不公開固定金額**，改為「多少錢直接問我」——讀者可見處用直接口語（首頁 Hero／§8、service、diy、QA：「多少錢直接問我，加 LINE 或來信」）；meta description 與 `llms.txt` 用「費用洽詢報價」；`seo.ts` 的 `Service.Offer` 只留描述、**不放 price 數字**。**沒有集中的價格常數**（2026-07-26 校正：舊文寫的 `FEE_NOTE` 已隨 `PRICE_LABEL`、`SITE.price` 一起移除，全 repo 只剩本檔提過它；`priceModel="一次性顧問費"` 仍在 `site.ts` 但無頁面引用）。**口徑的正本＝QA `how-much-does-it-cost`**（「為什麼不寫價格、怎麼問、費用性質」都在那題講完整），其餘頁面只寫一句口語並連向該題。**別再把任何金額寫回站上**；要恢復標價，得同時改該題 QA＋各頁口語＋`seo.ts` 的 `Service.Offer`。原含舊定價字樣的 QA slug 已改名為 `what-does-the-service-include`。
 >
@@ -11,19 +11,26 @@ AI 網站銷售漏斗站。**核心商品＝一次性顧問服務**（含用 AI 
 - 部署：push `main` → `.github/workflows/deploy.yml` 自動 build＋部署 Pages。
 
 ## 技術棧 / 常用指令
-Astro 6 + @astrojs/sitemap，純靜態，Node ≥ 22.12，pnpm。
+Astro + @astrojs/sitemap，純靜態，Node ≥ 22.12，pnpm。
 ```bash
 pnpm install
 pnpm dev                # 本機開發 http://localhost:4321
 pnpm build              # 先跑設計守門，再 astro build（產 dist/）
 pnpm check:design       # 只跑設計規範守門
+pnpm test               # 標題字型切字的測試
 ```
 改動後務必 `pnpm build` 成功再 commit/push（CI 會再跑一次；green 才算數）。
 
 ## 設計規範（守門：scripts/check-design.mjs，build 前自動跑，違規 fail）
 - **顏色**只在 `src/styles/variables.css` 定義：oklch 為準、hex 為 fallback；元件一律 `var(--color-*)`，不寫 hex/rgb。
 - **字級**一律 `--text-*` 階梯，**最小 18px**，內文不小於 `--text-base`；禁 px 硬編字級。
-- 禁 `!important`；禁外部 CDN（字型用系統堆疊）。
+- 禁 `!important`；禁外部 CDN。
+- **字型（2026-12-24 老闆定案，取代原本的「一律系統堆疊」）**：標題用自架的 Arthurs Heading（LINE Seed TW ExtraBold 改名，OFL 1.1，授權全文 `public/fonts/OFL.txt`），內文用系統字。
+  - 只有 `h1`、`h2` 與 class 帶 `hf` 的元素能用標題字型；其他地方要用就加 `class="hf"`，不要在 CSS 寫 `--font-heading`（check-design 會擋）。
+  - **新增文章或改標題不用處理字型**：每次 build 由 `scripts/heading-font.mjs` 掃全站標題，從母檔 `assets/fonts/arthurs-heading-full.woff2` 現切。字型本身沒有的罕用字，那一個標題會整段改用系統字並在 build 印警示；切字失敗則全站標題退回系統字，不擋內容更新。`scripts/check-heading-font.mjs` 在 build 最後實際打開字型檔核對，有標題會混字型就擋下。
+  - 換字型才跑 `scripts/build-heading-font.py` 重做母檔（OFL 規定改作版不得叫 LINE Seed TW）。
+- **版面（2026-12 改版）**：客戶網站的實際畫面是主角，介面只用白、灰、深青，琥珀色只當底線與加號；方角、細線，**不用卡片、陰影、編號圓圈**。共用元件：`PageHead`（內頁頁首）、`Closing`（收尾傳網址）、`UrlBar`、`CaseShot`、`Screen`；共用樣式 `showcase.css`，內頁各段在 `inner.css`，首頁 `home.css`，服務頁 `service.css`。
+- **實站畫面**：`/cases/` 用 `scripts/case-shots.mjs`，首頁與其他頁用 `scripts/showcase-shots.mjs`（清單在 `src/lib/showcase.json`）。客戶站或本站改版後要重拍；照片只用查得到授權的，圖說標攝影者。
 - 例外：HTML 屬性無法用 var() 的顏色（如 `<meta theme-color>`）放 `src/lib/site.ts`（.ts 不受守門掃描）。
 - 品牌色：深藍青 primary（信任/可追蹤）＋暖琥珀 accent（人味）；佔位性質，要換色改 variables.css 的 oklch 與 hex 兩處。
 
@@ -66,7 +73,7 @@ regex 守門只擋固定樣式；「一句太繞、名詞化、對仗過工整�
 - **投稿版不得有導流句**：SKILL.md 原有「真的卡住，也可以改用顧問服務代勞」已移除，多份 awesome 清單明文排除導向付費服務的內容。`/diy/` 頁面本身保留「會的人自己做、不會的再找我」定位，兩者刻意分開。
 
 ## 單一真實來源
-- **事實與文案骨幹**：`src/lib/site.ts`（品牌、聯絡、導覽、五大定位、痛點、解法、方案、精選 QA、真實案例 CASES）。
+- **事實與文案骨幹**：`src/lib/site.ts`（品牌、聯絡、導覽、每站都做到的五件事 `PILLARS`、痛點、解法、方案、精選 QA、真實案例 CASES）。
 - **結構化資料**：`src/lib/seo.ts`（Organization / WebSite / Service / FAQPage / Breadcrumb / Article），由 `BaseLayout.astro` 與各頁輸出 JSON-LD。
 - **服務區域**：`site.ts` 的 `SERVICE_AREAS`（`base` 登記地行政區／`meetup` 可約當面談的縣市，行政區全名，餵 `seo.ts` 的 `areaServed`／`meetupLabel` 同一批縣市的口語寫法，給頁面正文／`remoteNote`）。**正文一律「台中」、schema 一律「臺中市」，兩種寫法刻意分開，別統一**。改一處會同步 `/taichung/`、Organization 與 local Service 的 `areaServed`、`llms.txt`、`llms-full.txt`。
 - **`/taichung/`＝地域字落地頁（2026-07-30 新增）**：站上唯一為「台中 網站架設／台中 ai 建站／台中 公司網站」這類地域意圖寫的頁（在此之前這批目標字全數零曝光，因為沒有頁在打）。NAV 刻意不放（NAV 是購買動線，已 6 項），入口＝Footer「服務」欄＋`/about/`＋`/service/`＋`/pricing/` 的正文連結。sitemap priority 0.9（與 website-check／pricing／service 同級，在 `astro.config.mjs`）。在地案例只從 `CASES` 篩真的在台中的（目前只有鄭骨館體雕中心），**不得為了湊數把非台中案例寫成在地案例**。
@@ -90,6 +97,7 @@ regex 守門只擋固定樣式；「一句太繞、名詞化、對仗過工整�
 - **🚫 站外清單（Tier 3）整份下架，不得再提（2026-08-26 老闆兩次打斷）**：老闆 07-24 批准過一份六項站外待辦（Bing／Wikidata／媒體投稿／awesome list／社群回答／`/website-check/` 打磨）。2026-08-26 老闆先說「1 2 3 都不碰，你不要再提了！」，再說「4 5 我不是說不是關鍵嗎？你又拿出來講！」。**六項全部下架**：不論已完成、被否決、還是卡在外部，往後都不要出現在任何盤點、建議、待辦或回覆裡，也不要再問。用「已完成」「⛔ 被外部擋住」「這項需要你本人」的形式列出來，一樣算再提一次。歷史紀錄留在 `/mnt/yao-care/seo-ops/notes/arthurs-skill-pr-watch.md` 與 `arthurs.tw-媒體投稿-稿件與窗口.md`，只作存檔，不作為可提案項。**站外連結不是這個站的關鍵，不要再往那個方向找答案。**跨站版本見 `.claude/ops/seo-ops.md` 同名章節。
 - **品牌色**：目前為深藍青＋暖琥珀佔位，用戶確認後可調 `variables.css`。
 - **收費模型（2026-07-21 更新）**：一次性顧問費、無月費、不綁約；**不公開固定金額**，改「多少錢直接問我（加 LINE 或來信）」，詳見檔案頂端「價格政策」。若日後要恢復標價或加「後續協助/月費」層級，需回頭調 how-much-does-it-cost QA（口徑正本）、pricing、service、diy 與 is-consulting-required / what-does-the-service-include / can-beginners-use-ai QA（目前這些都寫「不強制、日後再另談、金額直接問、不報月費數字」）。
-- **法律頁（2026-07-25 完成）**：`/privacy/`、`/terms/`、`/disclaimer/` 三頁上線，頁尾 `footer-bottom` 有連結、`llms.txt` 有分區。**署名與生效日期的單一真實來源＝`site.ts` 的 `LEGAL`**（`operator`、`company`、`taxId`、`address`、`phone`、`updated`、`pages[]`）；改 `LEGAL` 一處，三頁法律頁＋Footer＋`/about/` 聯絡卡＋`seo.ts` 的 Organization JSON-LD 全部同步。**2026-07-28 老闆改口徑，登記資料改為公開**（原「暫不公開全名/統編/地址」已作廢）：`company`＝藥提醒科技有限公司、`taxId`＝83620786、`address`＝臺中市西區臺灣大道二段 239 號 13 樓。理由是這些本來就是公開商業登記資料，站上不寫並不少揭露什麼，只是讓 Google 少一個能對上 Google 商家檔案的 NAP 訊號。`LEGAL.phone`＝`04 2310 0969`（**空白分隔，與 Google 商家檔案上的寫法一致**；2026-07-29 先寫成連字號 `04-23100969`，經老闆核對商家檔案後同日改正）。**勿自行格式化**，NAP 的價值在與商家檔案一字不差；`tel:` 連結會自動去掉非數字，不受寫法影響。留空字串時 Footer、about 聯絡卡、JSON-LD 的 telephone 會自動略過。`LEGAL.gbpUrl`＝Google 商家檔案分享連結，餵給 `seo.ts` 的 Organization `sameAs`。**改這三個欄位前先確認 Google 商家檔案怎麼寫，必須一字不差**，否則 Google 無法把本網域對上那個商家檔案。隱私權政策照實列出會經手資料的第三方（formsubmit.co／Google Analytics 4＋Search Console／託管平台／LINE、Email／OpenAI），改動資料流時**必須同步改這頁**。版型共用 global.css 的 `.legal` 區塊。
-- **`/ai-check/` 不靠 OpenAI 的未公開參數（2026-07-25 定案，別改回去）**：按鈕按一下同時做兩件事——問題寫進剪貼簿、開新分頁到 `https://chatgpt.com/?q=<encodeURIComponent(問題)>`；**問題原文另外直接印在頁面上**（`.ask-item`／`.ask-q`）。三條路（剪貼簿／`q=` 帶入／頁面上的原文）任一條活著這頁就能用，OpenAI 改參數也不會變死路。文案照實寫「問題已經填好就直接按 Enter，沒填就貼上再按 Enter」，**不得回到暗示會自動送出的寫法**。`hints=search` 已拿掉（老闆回報送出後有問題時它有嫌疑，且示範不需要強制搜尋模式）。老闆實測看到的 `[Statsig] .../ces/v1/rgstr 503 biscuit_baker_service_me_circuit_open` 是 OpenAI 遙測端點的斷路器，與送訊息的 `/backend-api/conversation` 無關，屬雜訊。
+- **法律頁（2026-07-25 完成）**：`/privacy/`、`/terms/`、`/disclaimer/` 三頁上線，頁尾 `footer-bottom` 有連結、`llms.txt` 有分區。**署名與生效日期的單一真實來源＝`site.ts` 的 `LEGAL`**（`operator`、`company`、`taxId`、`address`、`phone`、`updated`、`pages[]`）；改 `LEGAL` 一處，三頁法律頁＋Footer＋`/about/` 聯絡卡＋`seo.ts` 的 Organization JSON-LD 全部同步。**2026-07-28 老闆改口徑，登記資料改為公開**（原「暫不公開全名/統編/地址」已作廢）：`company`＝藥提醒科技有限公司、`taxId`＝83620786、`address`＝臺中市西區臺灣大道二段 239 號 13 樓。理由是這些本來就是公開商業登記資料，站上不寫並不少揭露什麼，只是讓 Google 少一個能對上 Google 商家檔案的 NAP 訊號。`LEGAL.phone`＝`04 2310 0969`（**空白分隔，與 Google 商家檔案上的寫法一致**；2026-07-29 先寫成連字號 `04-23100969`，經老闆核對商家檔案後同日改正）。**勿自行格式化**，NAP 的價值在與商家檔案一字不差；`tel:` 連結會自動去掉非數字，不受寫法影響。留空字串時 Footer、about 聯絡卡、JSON-LD 的 telephone 會自動略過。`LEGAL.gbpUrl`＝Google 商家檔案分享連結，餵給 `seo.ts` 的 Organization `sameAs`。**改這三個欄位前先確認 Google 商家檔案怎麼寫，必須一字不差**，否則 Google 無法把本網域對上那個商家檔案。隱私權政策照實列出會經手資料的第三方（formsubmit.co／Google Analytics 4＋Search Console／託管平台／LINE、Email／OpenAI），改動資料流時**必須同步改這頁**。版型共用 `inner.css` 的 `.reading`／`.prose`。
+- **`/ai-check/` 不靠 OpenAI 的未公開參數（2026-07-25 定案，別改回去）**：按鈕按一下同時做兩件事——問題寫進剪貼簿、開新分頁到 `https://chatgpt.com/?q=<encodeURIComponent(問題)>`；**問題原文另外直接印在頁面上**（`.ask-q`）。三條路（剪貼簿／`q=` 帶入／頁面上的原文）任一條活著這頁就能用，OpenAI 改參數也不會變死路。文案照實寫「問題已經填好就直接按 Enter，沒填就貼上再按 Enter」，**不得回到暗示會自動送出的寫法**。`hints=search` 已拿掉（老闆回報送出後有問題時它有嫌疑，且示範不需要強制搜尋模式）。老闆實測看到的 `[Statsig] .../ces/v1/rgstr 503 biscuit_baker_service_me_circuit_open` 是 OpenAI 遙測端點的斷路器，與送訊息的 `/backend-api/conversation` 無關，屬雜訊。
+- **沒有本人照片就不放**（2026-12-24 老闆定案）：不用圖庫人物代替本人或團隊。
 - 第二階段內容：操作示範影片（尚未錄）。**案例內頁已完成**：`/cases/<slug>/` 由 `src/content/cases/*.md` 與 `site.ts` 的 `CASES` 共同驅動，兩邊 slug 必須一一對應（查法：`ls src/content/cases/ | sed 's/.md$//'` 與 `CASES` 的 slug 比對），頁數不寫死在這裡。

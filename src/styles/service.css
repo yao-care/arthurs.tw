@@ -1,0 +1,82 @@
+/* /service/ 各段的構圖。手機為底稿，768 與 1024 往上加欄。 */
+.svc-head { background: var(--color-bg-soft); padding-top: 1.5rem; overflow: hidden; }
+.svc-head .breadcrumb { margin: 0; }
+.svc-title h1 { font-size: var(--text-3xl); margin: 0.2rem 0 0; letter-spacing: -0.02em; }
+.svc-title p { margin: 0.6rem 0 1.75rem; line-height: 1.65; max-width: 26em; }
+/* 三個寬度不同、高度相同的畫面排成一條，兩端出血 */
+.strip { display: flex; gap: 0.75rem; height: 17rem; margin-left: var(--gut); }
+.strip .screen { flex: 0 0 auto; height: 20rem; overflow: hidden; }
+.strip .screen-d { width: 21rem; }
+.strip .screen-t { width: 11.5rem; }
+.strip .screen img { height: 100%; object-fit: cover; object-position: left top; }
+
+.step { display: grid; gap: 1.5rem; }
+.step p { margin: 0.7rem 0 0; line-height: 1.7; }
+.step .free { font-size: var(--text-lg); font-weight: 800; color: var(--color-primary-dark); }
+.step-check > .screen { margin-left: calc(-1 * var(--gut)); border-left: 0; order: 1; }
+.step-check .screen img { aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; }
+.step-build > a { order: -1; margin-right: calc(-1 * var(--gut)); }
+.step-build .screen img { aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; }
+.step-own > .screen { margin-right: calc(-1 * var(--gut)); border-right: 0; }
+.step-own .screen img { aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+
+.step-teach .say { font-size: var(--text-lg); font-weight: 700; line-height: 1.55; margin: 1rem 0 1.5rem; color: var(--color-white); }
+.step-teach dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; margin: 0; }
+.step-teach dl > div { border-top: 3px solid var(--color-accent); padding-top: 0.5rem; }
+.step-teach dt { font-size: var(--text-xs); }
+.step-teach dd { margin: 0; font-weight: 700; line-height: 1.5; color: var(--color-white); }
+.teach-note { margin: 1.5rem 0 0; line-height: 1.7; max-width: 38em; }
+
+.plain { display: grid; gap: 0.75rem; }
+.plain p { line-height: 1.75; }
+.plain p:last-child { margin: 0; }
+
+.meet figure { margin: 0; }
+.meet img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 78% center; border: 0; border-radius: 0; }
+.meet-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: 1.5rem 2.6rem; }
+.meet h2 { margin: 0; }
+.meet p { margin: 0.6rem 0 0; line-height: 1.7; }
+
+.more { display: grid; gap: 2.5rem; }
+.more ul { list-style: none; margin: 1rem 0 0; padding: 0; }
+.more li { margin: 0; padding-block: 0.6rem; line-height: 1.6; }
+.more li a { font-weight: 700; color: var(--color-primary-dark); box-shadow: inset 0 -2px 0 var(--color-accent); }
+.more h2 { font-size: var(--text-xl); margin-bottom: 1rem; }
+
+@media (min-width: 768px) {
+  .strip { height: 24rem; gap: 1.25rem; }
+  .strip .screen { height: 27rem; }
+  .strip .screen-d { width: 34rem; }
+  .strip .screen-t { width: 18rem; }
+  .step-teach dl { grid-template-columns: repeat(4, 1fr); }
+  .meet img { aspect-ratio: 21 / 9; object-position: center 70%; }
+  .meet-text, .more { grid-template-columns: 1fr 1fr; gap: 3rem; }
+}
+@media (min-width: 1024px) {
+  .svc-head { padding-top: 2.5rem; }
+  .svc-title { display: grid; grid-template-columns: 5fr 7fr; align-items: end; gap: 2rem; margin-bottom: 3rem; }
+  .svc-title p { margin: 0; font-size: var(--text-lg); }
+  .strip { height: 30rem; gap: 2rem; margin-left: 0; }
+  .strip .screen { height: 33rem; }
+  .strip .screen-d { width: 46vw; }
+  .strip .screen-d:first-child { border-left: 0; }
+  .strip .screen-t { width: 23vw; }
+
+  .step-check { grid-template-columns: 7fr 4fr; gap: 5rem; align-items: center; }
+  .step-check > .screen { order: 0; margin-left: calc(-1 * var(--bleed)); }
+  .step-check .screen img { aspect-ratio: 2 / 1; }
+  .step-build > div { display: grid; grid-template-columns: 5fr 5fr 2fr; gap: 2rem; align-items: end; }
+  .step-build { gap: 2.5rem; }
+  .step-build p { margin: 0; }
+  .step-build > a { order: 0; width: 83%; margin: 0 0 0 auto; }
+  .step-build .screen img { aspect-ratio: 2 / 1; }
+  .step-teach .say { font-size: var(--text-2xl); font-weight: 800; line-height: 1.4; max-width: 22em; margin: 2rem 0 3rem; }
+  .step-teach dd { font-size: var(--text-lg); }
+  .teach-note { margin-top: 3rem; }
+  .step-own { grid-template-columns: 1fr 36rem; gap: 6rem; align-items: center; }
+  .step-own > .screen { margin: 0; border-right: 1px solid var(--color-line); }
+  .step-own .screen img { aspect-ratio: 1100 / 1085; }
+  .plain { grid-template-columns: 5fr 7fr; gap: 5rem; }
+  .meet-text { padding-block: 2.5rem 6rem; gap: 5rem; align-items: start; }
+  .more { gap: 5rem; }
+}

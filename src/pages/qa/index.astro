@@ -1,12 +1,15 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Cta from "../../components/Cta.astro";
+import PageHead from "../../components/PageHead.astro";
+import Closing from "../../components/Closing.astro";
 import { getCollection } from "astro:content";
 import { QA_CATEGORIES } from "../../lib/site";
 import { breadcrumbSchema, faqSchema } from "../../lib/seo";
 
 const qa = (await getCollection("qa")).sort((a, b) => a.data.order - b.data.order);
-const byCat = QA_CATEGORIES.map((cat) => ({
+// 分類沒列進 QA_CATEGORIES 的題目排在最後，不會從這頁消失。
+const cats = [...new Set([...QA_CATEGORIES, ...qa.map((q) => q.data.category)])];
+const byCat = cats.map((cat) => ({
   cat,
   items: qa.filter((q) => q.data.category === cat),
 })).filter((g) => g.items.length);
@@ -17,29 +20,28 @@ const schemas = [
 ];
 ---
 <BaseLayout title="常見問題" description="購買 AI 網站前最常見的問題：建置交付、AI 更新、Google 搜尋與 AEO/GEO、所有權與安全、顧問服務。" schemas={schemas}>
-  <section class="page-head">
-    <div class="container">
-      <p class="breadcrumb"><a href="/">首頁</a> ／ 常見問題</p>
-      <h1>常見問題</h1>
-      <p class="lede">買之前的疑慮，這裡一次講清楚。誠實交代限制，不保證排名，也不保證 AI 一定推薦。</p>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container">
+  <PageHead>
+    <Fragment slot="crumbs"><a href="/">首頁</a> ／ 常見問題</Fragment>
+    <h1>常見問題</h1>
+    <p slot="side">買之前的疑慮，這裡一次講清楚。做不到的也照實寫：不保證排名，也不保證 AI 一定推薦。</p>
+  </PageHead>
+  <div class="band">
+    <div class="wide qa-groups">
       {byCat.map((g) => (
-        <div style="margin-bottom: 2.5rem;">
-          <h2 style="font-size: var(--text-lg);">{g.cat}</h2>
-          <div class="grid grid-2" style="margin-top: 1rem;">
+        <section>
+          <h2>{g.cat}</h2>
+          <div>
             {g.items.map((q) => (
-              <a href={`/qa/${q.id}/`} class="card card-link">
-                <h3 style="font-size: var(--text-lg);">{q.data.question}</h3>
-                <p class="muted">{q.data.answer.slice(0, 72)}…</p>
-              </a>
+              <details class="fold">
+                <summary><h3>{q.data.question}</h3></summary>
+                <p>{q.data.answer}</p>
+                <p><a class="txt-link" href={`/qa/${q.id}/`} aria-label={`看完整回答：${q.data.question}`}>看完整回答</a></p>
+              </details>
             ))}
           </div>
-        </div>
+        </section>
       ))}
-      <p style="margin-top: 1rem;"><Cta /></p>
     </div>
-  </section>
+  </div>
+  <Closing cta="qa" />
 </BaseLayout>

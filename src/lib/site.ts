@@ -55,7 +55,7 @@ export const SERVICE_AREAS = {
 
 // 核心定位一句話（全站共用）：賣的是顧問服務，不是便宜建站。網站上不談價（金額走私下聯絡）。
 export const POSITIONING =
-  "AI 這波，人人都用得上。你看不懂、沒空管網站也沒關係，把網站交給我。我用 AI 幫你做好、帶你上手，之後你自己用聊天更新。";
+  "看不懂 AI、沒空管網站，都可以把網站交給我。我用 AI 幫你做好、帶你上手，之後你自己用聊天更新。";
 
 // 主選單（桌面）。href 指向 MVP 已建立的頁面。
 export const NAV = [
@@ -79,19 +79,16 @@ export const CTA = {
   secondary: { label: "看 AI 怎麼做", href: "/how-it-works/" },
 };
 
-// 五大定位支柱（全站唯一來源）—— 品牌名 Arthurs 拆字：AI-Ready 一字給了 A＋R（AI + Ready），
-// Trackable→T、Human-Owned→H、Updatable→U，Rankable 給尾巴的 R，合起來拼成 ARTHUR；結尾 s＝複數。
-// 順序即拼字順序。欄位：chars=在拼字裡佔的字母（hero 字母欄／揭曉大字／卡片徽章共用）、
-// label=英文名、title=中英合併標題、note=短描述（hero／llms 用）、desc=長描述（卡片用）。
-export const BRAND = { word: "Arthurs", acronym: "Arthur", plural: "s" };
-// hi = label 裡要上品牌色的字母索引（即該承諾在 Arthurs 拼字裡佔的字母）：
-// AI-Ready 佔 A（index 0）與 R（index 3，"AI-Ready" 的 R），其餘取首字。由上往下讀＝ARTHUR。
+// 每個網站都會做到的五件事（llms.txt／llms-full.txt 全列；首頁只列 home: true 的三項，
+// 「網站是你的」「聊天就能更新」在首頁各有專屬段落，不重複）。
+// 2026-12-24 用戶決定拿掉品牌名拆字（A·R·T·H·U·R）的說法，不要再寫回來。
+// 欄位：title=標題、note=短描述（llms 用）、desc=長描述。
 export const PILLARS = [
-  { key: "ai-ready", chars: "AR", hi: [0, 3], label: "AI-Ready", title: "AI-Ready 可交給 AI 維護", note: "能交給 ChatGPT、Claude 等 AI 協助維護", desc: "網站能交給 ChatGPT、Claude 等 AI 協助更新，不必回頭找廠商。", href: "/articles/what-ai-cannot-do-for-your-website/" },
-  { key: "trackable", chars: "T", hi: [0], label: "Trackable", title: "Trackable 資料看得到", note: "串接 Search Console、Google Analytics", desc: "串接 Google Search Console 與 Analytics，知道客戶怎麼找到你、看了什麼。", href: "/qa/what-can-i-see-with-search-console-analytics/" },
-  { key: "human-owned", chars: "H", hi: [0], label: "Human-Owned", title: "Human-Owned 網站是你的", note: "帳號、網址、網站資料都屬於你", desc: "帳號、網址、網站資料全部屬於你，隨時可以自己管理或交給別人接手。", href: "/qa/who-owns-the-website/" },
-  { key: "updatable", chars: "U", hi: [0], label: "Updatable", title: "Updatable 聊天就能更新", note: "不必操作複雜後台，用聊天就能更新", desc: "新增產品、修改介紹、更新案例，用一般說話的方式告訴 AI 就好。", href: "/articles/how-to-tell-ai-to-change-website/" },
-  { key: "rankable", chars: "R", hi: [0], label: "Rankable", title: "Rankable 容易被找到", note: "為 Google 搜尋、AEO、GEO 打好基礎", desc: "資料結構化、該有的頁面都齊，為 Google 搜尋與 AI 問答（AEO、GEO）打好基礎，讓客戶更容易找到你。", href: "/qa/can-google-ranking-be-guaranteed/" },
+  { key: "ai-ready", home: true, title: "可交給 AI 維護", note: "能交給 ChatGPT、Claude 等 AI 協助維護", desc: "網站能交給 ChatGPT、Claude 等 AI 協助更新，不必回頭找廠商。", href: "/articles/what-ai-cannot-do-for-your-website/" },
+  { key: "trackable", home: true, title: "資料看得到", note: "串接 Search Console、Google Analytics", desc: "串接 Google Search Console 與 Analytics，知道客戶怎麼找到你、看了什麼。", href: "/qa/what-can-i-see-with-search-console-analytics/" },
+  { key: "human-owned", home: false, title: "網站是你的", note: "帳號、網址、網站資料都屬於你", desc: "帳號、網址、網站資料全部屬於你，隨時可以自己管理或交給別人接手。", href: "/qa/who-owns-the-website/" },
+  { key: "updatable", home: false, title: "聊天就能更新", note: "不必操作複雜後台，用聊天就能更新", desc: "新增產品、修改介紹、更新案例，用一般說話的方式告訴 AI 就好。", href: "/articles/how-to-tell-ai-to-change-website/" },
+  { key: "rankable", home: true, title: "容易被找到", note: "為 Google 搜尋、AEO、GEO 打好基礎", desc: "資料結構化、該有的頁面都齊，為 Google 搜尋與 AI 問答（AEO、GEO）打好基礎，讓客戶更容易找到你。", href: "/qa/can-google-ranking-be-guaranteed/" },
 ];
 
 // 網站六大痛點
@@ -194,6 +191,6 @@ export const CASES = [
 
 // QA 分類（/qa/ 用）
 export const QA_CATEGORIES = [
-  "價格與服務範圍", "AI 更新網站",
+  "價格與服務範圍", "AI 更新網站", "數據追蹤與分析",
   "Google 搜尋、AEO 與 GEO", "所有權、主機與安全", "顧問與後續服務",
 ];

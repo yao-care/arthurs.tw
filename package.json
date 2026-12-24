@@ -8,10 +8,11 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-design.mjs && node scripts/check-copy.mjs && astro build && node scripts/check-sitemap-noindex.mjs dist && node scripts/page-gate.mjs dist --site https://arthurs.tw",
+    "build": "node scripts/check-design.mjs && node scripts/check-copy.mjs && astro build && node scripts/check-sitemap-noindex.mjs dist && node scripts/page-gate.mjs dist --site https://arthurs.tw && node scripts/check-heading-font.mjs",
     "preview": "astro preview",
     "check:design": "node scripts/check-design.mjs",
-    "check:copy": "node scripts/check-copy.mjs"
+    "check:copy": "node scripts/check-copy.mjs",
+    "test": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
@@ -21,5 +22,9 @@
     "overrides": {
       "esbuild@<0.28.1": "^0.28.2"
     }
+  },
+  "devDependencies": {
+    "fontverter": "^2.1.0",
+    "subset-font": "^2.10.0"
   }
 }

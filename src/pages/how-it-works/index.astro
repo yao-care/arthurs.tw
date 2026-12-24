@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Cta from "../../components/Cta.astro";
+import PageHead from "../../components/PageHead.astro";
+import Closing from "../../components/Closing.astro";
+import Screen from "../../components/Screen.astro";
 import { breadcrumbSchema } from "../../lib/seo";
 const schemas = [breadcrumbSchema([{ name: "首頁", path: "/" }, { name: "AI 如何運作", path: "/how-it-works/" }])];
 const mechanisms = [
@@ -18,64 +20,77 @@ const updateFlow = [
 ];
 ---
 <BaseLayout title="AI 網站如何運作" description="不用學後台：想改什麼，用說話的方式告訴 AI，它整理好、你確認差異再更新，改錯還能還原。這頁把運作方式講清楚。" schemas={schemas}>
-  <section class="page-head">
-    <div class="container">
-      <p class="breadcrumb"><a href="/">首頁</a> ／ AI 如何運作</p>
-      <h1>AI 網站如何運作</h1>
-      <p class="lede">重點不是「AI 很厲害」，而是你不用學後台：想改什麼，用說話的方式告訴 AI 就好，改壞了還能還原。</p>
+  <PageHead>
+    <Fragment slot="crumbs"><a href="/">首頁</a> ／ AI 如何運作</Fragment>
+    <h1>AI 網站如何運作</h1>
+    <p slot="side">你不用學後台。想改什麼，用說話的方式告訴 AI 就好，改壞了還能還原。</p>
+  </PageHead>
+
+  <section class="band">
+    <div class="wide">
+      <h2>更新網站，長這樣。</h2>
+      <ol class="flow">
+        {updateFlow.map((s) => <li>{s}</li>)}
+      </ol>
+      {/* 這一筆是本站 2026-12-23 在服務頁真的改過的標題，兩行都照原文 */}
+      <figure class="diff">
+        <figcaption>本站服務頁 2026-12-23 改過的一句，更新前會像這樣讓你看到前後差異</figcaption>
+        <p><span>原本</span><del>找我之前，很多人會先想到這幾件事</del></p>
+        <p><span>改成</span><ins>找我之前，可以先看這幾頁</ins></p>
+      </figure>
     </div>
   </section>
-  <section class="section">
-    <div class="container">
-      <div class="grid grid-2">
+
+  <section class="band section-soft">
+    <div class="wide mech">
+      <figure>
+        <Screen name="evidencetoday-ingredients-d" sizes="(min-width: 1024px) 50vw, 100vw" />
+        <figcaption>本日有據的成分解析頁。整站的內容優化由業主自己做。</figcaption>
+      </figure>
+      <div class="rows">
         {mechanisms.map((m) => (
-          <div class="card">
-            <h3>{m.title}</h3>
-            <p class="muted">{m.desc}</p>
-            {m.href && <p style="margin-top: 0.5rem;"><a href={m.href}>了解更多</a></p>}
+          <div>
+            <h2>{m.title}</h2>
+            <p>{m.desc}{m.href && <> <a class="txt-link" href={m.href}>話該怎麼講</a></>}</p>
           </div>
         ))}
       </div>
     </div>
   </section>
-  <section class="section section-light">
-    <div class="container">
-      <span class="eyebrow">做法公開</span>
-      <h2 class="section-title">我怎麼決定要改哪裡，哪些我不會講。</h2>
-      <p class="prose" style="margin-top: 1rem;">你看不到我怎麼做，就只能拿價格比。所以我把話講開。</p>
-      <div class="grid grid-2" style="margin-top: 2rem;">
-        <div class="card">
+
+  <section class="band section-deep">
+    <div class="wide">
+      <h2 class="narrow"><span class="nb">我怎麼決定要改哪裡，</span><span class="nb">哪些我不會講。</span></h2>
+      <p class="after-h2">你看不到我怎麼做，就只能拿價格比。所以我把話講開。</p>
+      <div class="cols cols-2">
+        <div>
           <h3>不是憑感覺挑</h3>
-          <p class="muted">網站上線之後，搜尋工具會告訴你每一頁有多少人看過、有沒有人點進來、他們搜什麼找到你。有的頁 Google 根本還沒收，有的頁有人看就是沒人點。這些數字都擺在那裡，我照著它改。要看我怎麼一關一關往下查，可以讀<a href="/articles/what-i-do-when-numbers-dont-move/">數字沒起色的時候，我會做什麼</a>。</p>
+          <p>網站上線之後，搜尋工具會告訴你每一頁有多少人看過、有沒有人點進來、他們搜什麼找到你。有的頁 Google 根本還沒收，有的頁有人看就是沒人點。這些數字都擺在那裡，我照著它改。要看我怎麼一關一關往下查，可以讀<a class="txt-link" href="/articles/what-i-do-when-numbers-dont-move/">數字沒起色的時候，我會做什麼</a>。</p>
         </div>
-        <div class="card">
+        <div>
           <h3>改了什麼都記下來</h3>
-          <p class="muted">我動過哪一頁、為什麼動、接下來要盯什麼，都寫進<a href="/updates/">更新紀錄</a>。你想知道我在做什麼，自己點進去看，不用問我。</p>
+          <p>我動過哪一頁、為什麼動、接下來要盯什麼，都寫進<a class="txt-link" href="/updates/">更新紀錄</a>。你想知道我在做什麼，自己點進去看，不用問我。</p>
         </div>
-        <div class="card">
+        <div>
           <h3>做法本身也給你</h3>
-          <p class="muted">我不是只交一個網站給你。這套做法你要自己來也行，到<a href="/diy/">自己動手做</a>下載，照著做就能建一個。</p>
+          <p>我不是只交一個網站給你。這套做法你要自己來也行，到<a class="txt-link" href="/diy/">自己動手做</a>下載，照著做就能建一個。</p>
         </div>
-        <div class="card">
+        <div>
           <h3>哪些我不會講</h3>
-          <p class="muted">客戶的資料，還有我跟客戶談了什麼，不會出現在任何地方。我也不會先答應還沒發生的事，像保證排到第幾名、保證被 AI 推薦，那些沒有人做得到。</p>
+          <p>客戶的資料，還有我跟客戶談了什麼，不會出現在任何地方。我也不會先答應還沒發生的事，像保證排到第幾名、保證被 AI 推薦，那些沒有人做得到。</p>
         </div>
       </div>
     </div>
   </section>
-  <section class="section section-soft">
-    <div class="container">
-      <span class="eyebrow">更新流程</span>
-      <h2 class="section-title">更新網站，長這樣。</h2>
-      <ol class="flow" style="margin-top: 2rem;">
-        {updateFlow.map((s) => <li>{s}</li>)}
-      </ol>
-      <p class="muted" style="margin-top: 1.5rem;">這套流程多久跑一次才合理，沒有固定答案，判斷方式見<a href="/articles/website-update-rhythm/">網站多久更新一次才合理</a>。</p>
-      <p class="muted" style="margin-top: 0.75rem;">會自己來的人：這套做法我們公開，可以到<a href="/diy/">自己動手做</a>下載 skill，自己建站。</p>
-      <p class="btn-row" style="margin-top: 1rem;">
-        <Cta />
-        <a href="/diy/" class="btn btn-secondary">自己動手做</a>
-      </p>
+
+  <section class="band">
+    <div class="wide pair pair-mid">
+      <p>這套流程多久跑一次才合理，沒有固定答案，判斷方式見<a class="txt-link" href="/articles/website-update-rhythm/">網站多久更新一次才合理</a>。</p>
+      <div>
+        <p>會自己來的人：這套做法我們公開，可以下載 skill 自己建站。</p>
+        <p class="btn-row"><a href="/diy/" class="btn btn-secondary">自己動手做</a></p>
+      </div>
     </div>
   </section>
+  <Closing cta="how-it-works" />
 </BaseLayout>

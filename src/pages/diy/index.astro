@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Cta from "../../components/Cta.astro";
+import PageHead from "../../components/PageHead.astro";
+import Closing from "../../components/Closing.astro";
 import { SITE } from "../../lib/site";
 import { breadcrumbSchema } from "../../lib/seo";
 const schemas = [breadcrumbSchema([{ name: "首頁", path: "/" }, { name: "自己動手做", path: "/diy/" }])];
@@ -19,65 +20,61 @@ const steps = [
   "日後用聊天更新，改錯了用版本還原",
 ];
 ---
-<BaseLayout title="自己動手做（DIY）" description="AI 這波，人人都用得上。這套建站做法我們公開：會用 Claude 的人可以下載 skill 自己做，免費。不會、沒空的人，交給我的顧問服務幫你搞定。" schemas={schemas}>
-  <section class="page-head">
-    <div class="container prose">
-      <p class="breadcrumb"><a href="/">首頁</a> ／ 自己動手做</p>
-      <h1>會的人，自己來。</h1>
-      <p class="lede">AI 這波人人都用得上，所以我們把做法公開。你會用 Claude，就下載這份 skill 自己做，不用付我一毛錢。真的不會、沒空，再把這件事交給我，用顧問服務幫你搞定。</p>
-      <p class="fs-xs muted" style="margin-top: 0.75rem;">本頁適合有一點技術基礎的人（會用終端機、GitHub）。看不懂也沒關係，這些就是顧問服務要替你做的事。</p>
+<BaseLayout title="自己動手做（DIY）" description="這套建站做法我們公開：會用 Claude 的人可以下載 skill 自己做，免費。不會、沒空的人，交給我的顧問服務幫你搞定。" schemas={schemas}>
+  <PageHead>
+    <Fragment slot="crumbs"><a href="/">首頁</a> ／ 自己動手做</Fragment>
+    <h1>會的人，自己來。</h1>
+    <div slot="side">
+      <p>做法我們公開。你會用 Claude，就下載這份 skill 自己做，不用付我一毛錢。真的不會、沒空，再把這件事交給我，用顧問服務幫你搞定。</p>
+      <p class="head-note">本頁適合有一點技術基礎的人（會用終端機、GitHub）。看不懂也沒關係，這些就是顧問服務要替你做的事。</p>
+    </div>
+  </PageHead>
+
+  <section class="band">
+    <div class="wide diy">
+      <div>
+        <h2>你需要準備</h2>
+        <ul class="rows">{need.map((n) => <li>{n}</li>)}</ul>
+      </div>
+      <div>
+        <h2>大致流程</h2>
+        <ol class="rows rows-num">{steps.map((s) => <li>{s}</li>)}</ol>
+      </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="grid grid-2">
-        <div class="card">
-          <h2 style="font-size: var(--text-lg); margin-top: 0;">你需要準備</h2>
-          <ul class="check-list" style="margin-top: 0.75rem;">{need.map((n) => <li>{n}</li>)}</ul>
-        </div>
-        <div class="card">
-          <h2 style="font-size: var(--text-lg); margin-top: 0;">大致流程</h2>
-          <ol class="flow" style="margin-top: 0.75rem;">{steps.map((s) => <li>{s}</li>)}</ol>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top: 2rem;">
-        <h2 style="font-size: var(--text-lg); margin-top: 0;">下載 skill</h2>
-        <p class="muted" style="margin-top: 0.5rem;">
-          這是公開、通用版，不含任何機密設定。除了建站流程，裡面附了兩支 build 守門腳本，一支擋硬編顏色和 px 字級，一支擋中文 AI 腔。
-        </p>
-        <p class="muted" style="margin-top: 0.5rem;">
-          另有五份可以直接改的範本：設計 token、內容集 schema、JSON-LD 產生器、sitemap 設定、GitHub Pages 部署。
-        </p>
-        <p class="muted" style="margin-top: 0.5rem;">
-          最快的方式是把整個 repo clone 進 Claude Code 的 skills 目錄（個人：<code>~/.claude/skills/ai-ready-website/</code>；或專案 <code>.claude/skills/ai-ready-website/</code>），在對話輸入 <code>/ai-ready-website</code> 即可叫用。
-        </p>
-        <p class="btn-row" style="margin-top: 1rem;">
+  <section class="band section-deep">
+    <div class="wide get">
+      <div>
+        <h2>下載 skill</h2>
+        <p>這是公開、通用版，不含任何機密設定。除了建站流程，裡面附了兩支 build 守門腳本，一支擋硬編顏色和 px 字級，一支擋中文 AI 腔。</p>
+        <p>另有五份可以直接改的範本：設計 token、內容集 schema、JSON-LD 產生器、sitemap 設定、GitHub Pages 部署。</p>
+        <p class="btn-row">
           <a href="https://github.com/yao-care/ai-ready-website" class="btn btn-primary" target="_blank" rel="noopener">到 GitHub 取得 skill</a>
           <a href="/skills/ai-ready-website/SKILL.md" class="btn btn-secondary" download>直接下載 SKILL.md</a>
-          <a href={`https://github.com/yao-care/${SITE.domain}`} class="btn btn-secondary" target="_blank" rel="noopener">看這個網站的原始檔</a>
-        </p>
-        <p class="fs-xs muted" style="margin-top: 0.75rem;">
-          你現在看的這個網站就是用同一套做法建的，原始檔也公開，你可以自己翻。
         </p>
       </div>
-
-      <div class="prose" style="margin-top: 2rem;">
-        <h2 style="font-size: var(--text-lg);">誠實提醒</h2>
-        <p class="muted">
-          自己動手需要一點技術基礎（會用終端機、GitHub）。這套做法會讓你比較容易被搜尋到、也比較容易被 AI 引用，但不保證 Google 排名、不保證被 AI 推薦、不保證帶來訂單。真的中途卡住，隨時可以轉成顧問服務，我幫你把剩下的做完、帶你上手。
-        </p>
-        <p class="fs-xs muted" style="margin-top: 0.75rem;">
-          常有人問「我自己會用 Claude，可以不找你、自己做嗎？」答案是可以，詳見<a href="/qa/can-i-diy-myself/">這一題</a>。
-        </p>
-        <p class="fs-xs muted" style="margin-top: 0.5rem;">
-          找的若是完全免費的方案（不是我們公開的這個 skill），代價在哪裡，<a href="/articles/is-free-website-really-free/">這篇整理過</a>。
-        </p>
-        <p style="margin-top: 1.5rem;">
-          <Cta />
-        </p>
+      <div class="get-code">
+        <p>最快的方式是把整個 repo clone 進 Claude Code 的 skills 目錄：</p>
+        <dl>
+          <div><dt>個人</dt><dd><code>~/.claude/skills/ai-ready-website/</code></dd></div>
+          <div><dt>專案</dt><dd><code>.claude/skills/ai-ready-website/</code></dd></div>
+          <div><dt>叫用</dt><dd><code>/ai-ready-website</code></dd></div>
+        </dl>
+        <p>你現在看的這個網站就是用同一套做法建的，原始檔也公開，你可以自己翻：<a class="txt-link" href={`https://github.com/yao-care/${SITE.domain}`} target="_blank" rel="noopener">看這個網站的原始檔</a></p>
       </div>
     </div>
   </section>
+
+  <section class="band">
+    <div class="wide plain-2">
+      <h2>誠實提醒</h2>
+      <div>
+        <p>自己動手需要一點技術基礎（會用終端機、GitHub）。這套做法會讓你比較容易被搜尋到、也比較容易被 AI 引用，但不保證 Google 排名、不保證被 AI 推薦、不保證帶來訂單。真的中途卡住，隨時可以轉成顧問服務，我幫你把剩下的做完、帶你上手。</p>
+        <p>常有人問「我自己會用 Claude，可以不找你、自己做嗎？」答案是可以，詳見<a class="txt-link" href="/qa/can-i-diy-myself/">這一題</a>。</p>
+        <p>找的若是完全免費的方案（不是我們公開的這個 skill），代價在哪裡，<a class="txt-link" href="/articles/is-free-website-really-free/">這篇整理過</a>。</p>
+      </div>
+    </div>
+  </section>
+  <Closing cta="diy" />
 </BaseLayout>

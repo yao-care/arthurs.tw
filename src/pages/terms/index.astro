@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHead from "../../components/PageHead.astro";
 import { SITE, LEGAL } from "../../lib/site";
 import { breadcrumbSchema } from "../../lib/seo";
 const schemas = [breadcrumbSchema([{ name: "首頁", path: "/" }, { name: "服務條款", path: "/terms/" }])];
@@ -10,15 +11,19 @@ const others = LEGAL.pages.filter((p) => p.href !== "/terms/");
   description="這頁寫清楚合作前後的權責：網站與帳號歸你、哪些事要你自己負責、我們不保證什麼、出事賠到哪裡為止，以及爭議怎麼處理。"
   schemas={schemas}
 >
-  <section class="page-head">
-    <div class="container prose">
-      <p class="breadcrumb"><a href="/">首頁</a> ／ 服務條款</p>
-      <h1>服務條款</h1>
-    </div>
-  </section>
+  <PageHead>
+    <Fragment slot="crumbs"><a href="/">首頁</a> ／ 服務條款</Fragment>
+    <h1>服務條款</h1>
+  </PageHead>
 
-  <section class="section">
-    <div class="container prose legal">
+  <div class="wide reading">
+    <aside class="reading-side">
+      <p>本版生效日期：{LEGAL.updated}。</p>
+      <ul>
+        {others.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+      </ul>
+    </aside>
+    <article class="prose legal">
       <p>你瀏覽 {SITE.domain}、送出健檢表單，或用 LINE 與 Email 跟我們洽談，就適用這份條款。實際要做什麼、做多久、多少錢，以我們跟你談定並確認過的為準。這頁跟談定的內容有出入時，以談定的為準。</p>
 
       <h2>服務內容</h2>
@@ -33,7 +38,7 @@ const others = LEGAL.pages.filter((p) => p.href !== "/terms/");
         <li>網站內容合不合你這行的法規（例如廣告用語、標示規定、專業執業規範），要你自己確認。我們看到不對勁會提醒你，但不會替你把法規看過一遍。</li>
         <li>交接之後，你自己或 AI 對網站做的修改，結果由你負責。</li>
       </ul>
-      <p class="fs-sm muted">用 AI 整理內容會不會有版權問題，另外寫了一篇說明：<a href="/articles/ai-content-copyright/">用 AI 做的網站內容，會有版權問題嗎</a>。</p>
+      <p class="small">用 AI 整理內容會不會有版權問題，另外寫了一篇說明：<a href="/articles/ai-content-copyright/">用 AI 做的網站內容，會有版權問題嗎</a>。</p>
 
       <h2>我們不保證的事</h2>
       <ul>
@@ -57,12 +62,6 @@ const others = LEGAL.pages.filter((p) => p.href !== "/terms/");
       <h2>聯絡我們</h2>
       <p>條款有不清楚的地方，寫信到 <a href={`mailto:${SITE.email}`}>{SITE.email}</a> 或用 <a href={SITE.line} target="_blank" rel="noopener">LINE</a> 問。</p>
 
-      <div class="legal-updated">
-        <p>本版生效日期：{LEGAL.updated}。</p>
-        <ul class="legal-nav">
-          {others.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
-        </ul>
-      </div>
-    </div>
-  </section>
+    </article>
+  </div>
 </BaseLayout>

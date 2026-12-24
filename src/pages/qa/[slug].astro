@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Cta from "../../components/Cta.astro";
+import Phrases from "../../components/Phrases.astro";
+import PageHead from "../../components/PageHead.astro";
+import Closing from "../../components/Closing.astro";
 import { getCollection, render } from "astro:content";
 import { breadcrumbSchema, faqSchema } from "../../lib/seo";
 
@@ -31,37 +33,35 @@ const schemas = [
 ];
 ---
 <BaseLayout title={d.question} description={d.answer} schemas={schemas} ogType="article">
-  <section class="page-head">
-    <div class="container prose">
-      <p class="breadcrumb"><a href="/">首頁</a> ／ <a href="/qa/">常見問題</a> ／ {d.category}</p>
-      <h1>{d.question}</h1>
-      <p class="lede" style="margin-top: 1rem; color: var(--color-text);">{d.answer}</p>
-      <p class="inline-check">
-        想知道你的網站是不是也這樣？<a href="/website-check/" data-cta="qa-inline">把網址傳給我，我先幫你看</a>
-      </p>
+  <PageHead stack>
+    <Fragment slot="crumbs"><a href="/">首頁</a> ／ <a href="/qa/">常見問題</a> ／ {d.category}</Fragment>
+    <h1><Phrases text={d.question} /></h1>
+    <div slot="side" class="answer">
+      <p>{d.answer}</p>
+      <p class="answer-check">想知道你的網站是不是也這樣？<a class="txt-link" href="/website-check/" data-cta="qa-inline">把網址傳給我，我先幫你看</a></p>
     </div>
-  </section>
-  <section class="section">
-    <div class="container prose stack">
-      <Content />
-      {related.length > 0 && (
-        <div style="margin-top: 2rem;">
-          <h2 style="font-size: var(--text-lg);">相關問題</h2>
-          <ul class="footer-links" style="margin-top: 0.75rem;">
-            {related.map((r) => <li><a href={`/qa/${r!.id}/`}>{r!.data.question}</a></li>)}
-          </ul>
-        </div>
-      )}
-      {relatedArticles.length > 0 && (
-        <div style="margin-top: 2rem;">
-          <h2 style="font-size: var(--text-lg);">延伸閱讀</h2>
-          <ul class="footer-links" style="margin-top: 0.75rem;">
-            {relatedArticles.map((a) => <li><a href={`/articles/${a!.id}/`}>{a!.data.title}</a></li>)}
-          </ul>
-        </div>
-      )}
-      <p style="margin-top: 2rem;"><Cta cta="qa-bottom" /></p>
-      {d.updated && <p class="fs-xs muted">最近更新：{d.updated}</p>}
-    </div>
-  </section>
+  </PageHead>
+  <div class="wide reading">
+    <aside class="reading-side">{d.updated && <p>最近更新：{d.updated}</p>}</aside>
+    <article class="prose"><Content /></article>
+  </div>
+  {(related.length > 0 || relatedArticles.length > 0) && (
+    <section class="band section-light">
+      <div class="wide next">
+        {related.length > 0 && (
+          <div>
+            <h2>相關問題</h2>
+            <ul>{related.map((r) => <li><a href={`/qa/${r!.id}/`}>{r!.data.question}</a></li>)}</ul>
+          </div>
+        )}
+        {relatedArticles.length > 0 && (
+          <div>
+            <h2>延伸閱讀</h2>
+            <ul>{relatedArticles.map((a) => <li><a href={`/articles/${a!.id}/`}>{a!.data.title}</a></li>)}</ul>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+  <Closing cta="qa-bottom" />
 </BaseLayout>

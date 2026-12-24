@@ -1,6 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Cta from "../../components/Cta.astro";
+import Phrases from "../../components/Phrases.astro";
+import PageHead from "../../components/PageHead.astro";
+import Closing from "../../components/Closing.astro";
+import CaseShot from "../../components/CaseShot.astro";
 import { CASES } from "../../lib/site";
 import { breadcrumbSchema, articleSchema } from "../../lib/seo";
 import { getCollection, render } from "astro:content";
@@ -16,6 +19,9 @@ const { Content } = await render(entry);
 // 案例牆的事實層（名稱、產業、實站網址）仍以 site.ts 的 CASES 為準，這裡只取用不複製。
 const meta = CASES.find((c) => c.slug === entry.id);
 const path = `/cases/${entry.id}/`;
+// 同一頁最後帶到下兩個案例，順序照 CASES。
+const at = CASES.findIndex((c) => c.slug === entry.id);
+const more = [1, 2].map((n) => CASES[(at + n) % CASES.length]);
 const schemas = [
   breadcrumbSchema([
     { name: "首頁", path: "/" },
@@ -26,41 +32,51 @@ const schemas = [
 ];
 ---
 <BaseLayout title={d.title} description={d.summary} schemas={schemas} ogType="article">
-  <section class="page-head">
-    <div class="container prose">
-      <p class="breadcrumb"><a href="/">首頁</a> ／ <a href="/cases/">網站案例</a> ／ {meta?.name ?? d.title}</p>
-      {meta && <p style="margin: 0 0 0.5rem;"><span class="badge">{meta.industry}</span></p>}
-      <h1>{d.title}</h1>
-      <p class="lede">{d.summary}</p>
+  <PageHead>
+    <Fragment slot="crumbs"><a href="/">首頁</a> ／ <a href="/cases/">網站案例</a> ／ {meta?.name ?? d.title}</Fragment>
+    <h1><Phrases text={d.title} /></h1>
+    <div slot="side">
+      <p>{d.summary}</p>
       {meta && (
-        <p class="btn-row" style="margin-top: 1.25rem;">
+        <p class="btn-row">
           <a href={meta.deep ?? meta.url} class="btn btn-primary" target="_blank" rel="noopener">看實站</a>
           {meta.deep && <a href={meta.url} class="btn btn-secondary" target="_blank" rel="noopener">看首頁</a>}
         </p>
       )}
     </div>
-  </section>
-
-  <section class="section">
-    <div class="container prose stack">
-      {/* 截圖是該站首頁的實際畫面，不是示意圖 */}
-      <img class="case-hero" src={`/images/cases/${entry.id}.webp`} width="800" height="500" loading="lazy" decoding="async" alt={`${meta?.name ?? d.title} 網站首頁畫面`} />
-      <Content />
-
-      <div class="card" style="margin-top: 2rem;">
-        <h2 style="font-size: var(--text-lg); margin-top: 0;">撰寫當日看到的事實</h2>
-        <p class="fs-sm muted" style="margin-top: 0.5rem;">{d.observed}</p>
-        <p class="fs-xs muted" style="margin-top: 0.75rem;">
+    {/* 截圖是該站首頁的實際畫面，不是示意圖 */}
+    {meta && <div slot="below" class="wide case-lead"><CaseShot slug={entry.id} sizes="(min-width: 1440px) 1376px, 100vw" eager /></div>}
+  </PageHead>
+  <div class="wide reading">
+    <aside class="reading-side">
+      {meta && <dl class="deflist"><div><dt>網站</dt><dd>{meta.name}</dd></div><div><dt>類型</dt><dd>{meta.industry}</dd></div></dl>}
+    </aside>
+    <article class="prose"><Content /></article>
+  </div>
+  <section class="band section-light">
+    <div class="wide origin">
+      <h2>撰寫當日看到的事實</h2>
+      <div>
+        <p>{d.observed}</p>
+        <p class="small">
           這一段記的是寫這頁時實際在該站看到的東西。網站會一直更新，數字可能已經和現在不同，點上面的連結去看最新的。
           {d.humanReview && <span>人工確認：{d.humanReview}。</span>}
         </p>
+        <p class="small">這些網站的內容與經營都屬於各自的業主，這裡只描述公開頁面上看得到的做法，不代表對方的經營成效。</p>
       </div>
-
-      <p class="fs-sm muted" style="margin-top: 1.5rem;">
-        這些網站的內容與經營都屬於各自的業主，這裡只描述公開頁面上看得到的做法，不代表對方的經營成效。
-      </p>
-
-      <p style="margin-top: 1.5rem;"><Cta /></p>
     </div>
   </section>
+  <section class="band">
+    <div class="wide case-more">
+      <h2>其他案例</h2>
+      {more.map((c) => (
+        <a href={`/cases/${c.slug}/`} class="shot-link">
+          <CaseShot slug={c.slug} sizes="(min-width: 768px) 46vw, 100vw" />
+          <strong>{c.name}</strong>
+          <span>{c.desc}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <Closing cta="case" />
 </BaseLayout>

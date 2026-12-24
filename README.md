@@ -6,7 +6,7 @@ AI 網站顧問服務的官方網站。這個網站本身就是服務的示範�
 
 ## 技術
 
-Astro 6 加 `@astrojs/sitemap`，純靜態，Node 22.12 以上，pnpm。push 到 `main` 就由 GitHub Actions 自動 build 並部署到 GitHub Pages，自訂網域走 `public/CNAME`。
+Astro 加 `@astrojs/sitemap`，純靜態，Node 22.12 以上，pnpm。push 到 `main` 就由 GitHub Actions 自動 build 並部署到 GitHub Pages，自訂網域走 `public/CNAME`。
 
 ```bash
 pnpm install
@@ -20,9 +20,13 @@ pnpm check:copy       # 只跑文案守門
 
 `build` 一定先跑這兩支，違規就不上線。
 
-**設計守門**（`scripts/check-design.mjs`）：顏色只准出現在 `src/styles/variables.css`（oklch 為準、hex 作 fallback），字級一律走 `--text-*` 階梯且不小於 18px，禁 `!important`，禁外部 CDN。
+**設計守門**（`scripts/check-design.mjs`）：顏色只准出現在 `src/styles/variables.css`（oklch 為準、hex 作 fallback），字級一律走 `--text-*` 階梯且不小於 18px，禁 `!important`，禁外部 CDN，標題字型只准用在 `h1`、`h2` 與 `.hf`。
 
 **文案守門**（`scripts/check-copy.mjs`）：擋掉固定樣式的 AI 腔，包含雙破折號插入句、八股連接詞、浮誇詞、emoji、全形數字。這道只保證固定樣式不會混進來，語意層級的 AI 味仍然需要人看。
+
+## 標題字型
+
+標題用自架的 Arthurs Heading（改作自 LINE Seed TW ExtraBold，SIL OFL 1.1，授權全文在 `public/fonts/OFL.txt`）。每次 build 依全站標題用到的字從 `assets/fonts/` 的母檔現切，新增文章不用另外處理；字型沒有的字，該標題整段退回系統字。
 
 ## 內容架構
 

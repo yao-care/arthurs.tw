@@ -11,13 +11,13 @@ export const GET: APIRoute = ({ site }) => {
 
 ## 這是什麼服務
 核心商品是「一次性顧問服務」，沒有月費，不綁約。費用沒有寫在網站上，用 LINE 或 email 問我。
-AI 這波人人都用得上，但很多老闆看不懂，也沒空。舊網站難維護就交給我。我用 AI 換成一個你自己持有的新網站，再教你怎麼改。之後網站是你的，你跟 AI（ChatGPT、Claude 等）聊天就能更新。
+很多老闆看不懂 AI，也沒空管網站。舊網站難維護就交給我。我用 AI 換成一個你自己持有的新網站，再教你怎麼改。之後網站是你的，你跟 AI（ChatGPT、Claude 等）聊天就能更新。
 
 ## 服務區域
 營業登記在${SERVICE_AREAS.base}。${SERVICE_AREAS.meetupLabel}可以約當面談，${SERVICE_AREAS.remoteNote}在地說明頁：${abs("/taichung/")}
 
-## 五個定位（品牌名 Arthurs 拆字：${PILLARS.map((p) => p.chars).join("·")}）
-${PILLARS.map((p) => `- ${p.label}：${p.note}`).join("\n")}
+## 每個網站都會做到的五件事
+${PILLARS.map((p) => `- ${p.title}：${p.note}`).join("\n")}
 
 ## 顧問服務（一次性，沒有月費，不綁約；費用沒有寫在網站上，用 LINE 或 email 問我）
 這筆顧問服務我會幫你做這些：${PLAN.includes.join("、")}。

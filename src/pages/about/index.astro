@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Cta from "../../components/Cta.astro";
+import PageHead from "../../components/PageHead.astro";
+import Closing from "../../components/Closing.astro";
+import Screen from "../../components/Screen.astro";
 import { SITE, LEGAL } from "../../lib/site";
 import { breadcrumbSchema } from "../../lib/seo";
 const schemas = [breadcrumbSchema([{ name: "首頁", path: "/" }, { name: "關於我們", path: "/about/" }])];
@@ -9,70 +11,73 @@ const contactLines = [
   SITE.line ? { label: "LINE", value: SITE.line, href: SITE.line } : null,
 ].filter(Boolean);
 ---
-<BaseLayout title="關於我們" description="AI 這波，人人都用得上。舊網站沒人管、改一個字都要找廠商，我們幫你換掉。新網站是你的，跟 AI 講一句就能改。人在台中，中部可以約見面。" schemas={schemas}>
-  <section class="page-head">
-    <div class="container prose">
-      <p class="breadcrumb"><a href="/">首頁</a> ／ 關於我們</p>
-      <h1>AI 這波，人人都用得上。</h1>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container prose stack">
-      <p>
-        AI 讓網站好做很多。可是最需要幫忙的那些人，卡在工具跟後台外面，進都進不去。我們想做的事很簡單：你懂不懂 AI 都沒關係，網站要一直有人在更新。
-      </p>
-      <p>
-        所以我們把網站做成這樣：想改什麼，直接跟 AI 講。你自己來也行，不想弄就跟我們說一聲。網站要一直有在動，不能做完就擺著。
-      </p>
-      <p>
-        還有一件我們很在意的事：<strong>網站是你的。</strong>{SITE.ownerNote}哪天不合作了，網站你照樣用，也可以交給別人接手。我們不把你留在系統裡。
-      </p>
-      <p>
-        你現在看的這個網站就是我們自己做的，也是自己用聊天在維護。改了什麼都寫在<a href="/updates/">更新紀錄</a>裡，你可以直接翻。
-      </p>
+<BaseLayout title="關於我們" description="舊網站沒人管、改一個字都要找廠商，我們幫你換掉。新網站是你的，跟 AI 講一句就能改。人在台中，中部可以約見面。" schemas={schemas}>
+  <PageHead>
+    <Fragment slot="crumbs"><a href="/">首頁</a> ／ 關於我們</Fragment>
+    <h1>關於我們</h1>
+    <p slot="side">AI 讓網站好做很多。可是最需要幫忙的那些人，卡在工具跟後台外面，進都進不去。我們想做的事很簡單：你懂不懂 AI 都沒關係，網站要一直有人在更新。</p>
+  </PageHead>
 
-      <h2>你已經有 AI 拿不走的東西</h2>
-      <p>
-        很多老闆一聽到 AI 就覺得自己落後了，好像不學就要被淘汰。我的看法相反：AI 讓做網站、寫文案變得又快又便宜，等於人人都做得出來，那這些產出本身就不值錢了。值錢的是產出背後的東西：你在這行泡了幾十年，知道客戶在意什麼、出狀況怎麼處理。這些 AI 學不來，也沒辦法替你扛。
-      </p>
-      <p>
-        所以真正該補的不是你去學 AI，是把你已經會的東西變成網路上查得到的資料。那段技術活交給我就好，整件事裡就屬它便宜，也不用你親自下場。
-      </p>
-
-      <h2>我人在台中，中部可以約見面</h2>
-      <p>
-        台中、彰化、南投、苗栗這一帶，想當面談就約時間。其他縣市走線上，用 LINE、email 或視訊都行，做出來的東西一樣。服務範圍、可以約當面談的縣市和在地案例，整理在<a href="/taichung/">台中與中部</a>這一頁；其他縣市怎麼配合寫在<a href="/qa/which-areas-do-you-serve/">你只做台中嗎</a>這一題。
-      </p>
-      <p>
-        中部有很多做了幾十年的工廠和店家。東西做得好，網路上卻幾乎查不到。客戶拿手機搜「台中 某某加工」，找不到人，問 AI 也問不出來。這種案子我很願意接。要補的東西很明確，就是把你實際在做的服務，用客戶會講的話寫出來。
-      </p>
-
-      <h2>我做事的三條規矩</h2>
-      <p>這三條先寫在這裡，合作的時候你可以拿來對我。</p>
-      <ul>
-        <li><strong>不保證排名。</strong>沒有人保證得了。我承諾的是看資料、持續改，沒起色的時候會查、會跟你講實話。<a href="/articles/seo-guaranteed-first-page/">為什麼不能保證</a>。</li>
-        <li><strong>交接是真的交接。</strong>帳號、網域、網站資料、交接表都給你。你想自己接手，或換別人接手，都不用問我。<a href="/qa/who-owns-the-website/">網站到底屬於誰</a>。</li>
-        <li><strong>不編數字。</strong><a href="/cases/">案例</a>放的都是已經上線的實站，點進去就是。還沒有的證據就寫還沒有。</li>
-      </ul>
-
-      <div id="contact" class="card" style="margin-top: 2rem;">
-        <h2 style="font-size: var(--text-lg); margin-top: 0;">聯絡我們</h2>
-        {contactLines.length > 0 ? (
-          <ul class="footer-links" style="margin-top: 0.75rem;">
-            {contactLines.map((c) => <li><strong>{c!.label}：</strong><a href={c!.href}>{c!.value}</a></li>)}
-          </ul>
-        ) : (
-          <p class="muted" style="margin-top: 0.75rem;">聯絡方式設定中。最快的方式是直接<a href="/website-check/">把現在的網站網址傳給我們</a>，我們會盡快回覆。</p>
-        )}
-        <p style="margin-top: 1rem;"><Cta /></p>
-        <div style="margin-top: 1.5rem; border-top: 1px solid var(--color-border); padding-top: 1rem;">
-          <p class="fs-sm" style="margin: 0;"><strong>{LEGAL.company}</strong></p>
-          <p class="fs-sm muted" style="margin: 0.35rem 0 0;">統一編號 {LEGAL.taxId}</p>
-          <p class="fs-sm muted" style="margin: 0.35rem 0 0;">{LEGAL.address}</p>
-          {LEGAL.phone && <p class="fs-sm muted" style="margin: 0.35rem 0 0;">電話 <a href={`tel:${LEGAL.phone.replace(/[^0-9+]/g, "")}`}>{LEGAL.phone}</a></p>}
-          <p class="fs-xs muted" style="margin: 0.75rem 0 0;">Arthurs 是這家公司的服務品牌。這裡是辦公室，不是門市，來之前先約時間。</p>
-        </div>
+  <section class="band">
+    <div class="wide about-how">
+      <a href="/updates/"><Screen name="arthurs-log" /></a>
+      <div>
+        <h2>想改什麼，直接跟 AI 講</h2>
+        <p>我們把網站做成這樣：你自己來也行，不想弄就跟我們說一聲。網站要一直有在動，不能做完就擺著。</p>
+        <p>你現在看的這個網站就是我們自己做的，也是自己用聊天在維護。改了什麼都寫在<a class="txt-link" href="/updates/">更新紀錄</a>裡，你可以直接翻。</p>
+        <p>還有一件我們很在意的事：<strong>網站是你的。</strong>{SITE.ownerNote}哪天不合作了，網站你照樣用，也可以交給別人接手。我們不把你留在系統裡。</p>
       </div>
     </div>
   </section>
+
+  <section class="band section-deep">
+    <div class="wide about-value">
+      <h2><span class="nb">你已經有 </span><span class="nb">AI 拿不走的東西</span></h2>
+      <div>
+        <p>很多老闆一聽到 AI 就覺得自己落後了，好像不學就要被淘汰。我的看法相反：AI 讓做網站、寫文案變得又快又便宜，等於人人都做得出來，那這些產出本身就不值錢了。值錢的是產出背後的東西：你在這行泡了幾十年，知道客戶在意什麼、出狀況怎麼處理。這些 AI 學不來，也沒辦法替你扛。</p>
+        <p>所以真正該補的不是你去學 AI，是把你已經會的東西變成網路上查得到的資料。那段技術活交給我就好，整件事裡就屬它便宜，也不用你親自下場。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-place">
+    <figure>
+      <img src="/images/photos/taichung-street.webp" width="1000" height="1219" loading="lazy" decoding="async" alt="台中街道，兩側是老店招牌" />
+      <figcaption class="photo-credit">攝影：Nicolas Ryan／Unsplash</figcaption>
+    </figure>
+    <div>
+      <h2><span class="nb">我人在台中，</span><span class="nb">中部可以約見面</span></h2>
+      <p>台中、彰化、南投、苗栗這一帶，想當面談就約時間。其他縣市走線上，用 LINE、email 或視訊都行，做出來的東西一樣。服務範圍、可以約當面談的縣市和在地案例，整理在<a class="txt-link" href="/taichung/">台中與中部</a>這一頁；其他縣市怎麼配合寫在<a class="txt-link" href="/qa/which-areas-do-you-serve/">你只做台中嗎</a>這一題。</p>
+      <p>中部有很多做了幾十年的工廠和店家。東西做得好，網路上卻幾乎查不到。客戶拿手機搜「台中 某某加工」，找不到人，問 AI 也問不出來。這種案子我很願意接。要補的東西很明確，就是把你實際在做的服務，用客戶會講的話寫出來。</p>
+    </div>
+  </section>
+
+  <section class="band section-soft">
+    <div class="wide">
+      <h2>我做事的三條規矩</h2>
+      <p class="after-h2">這三條先寫在這裡，合作的時候你可以拿來對我。</p>
+      <div class="cols cols-3">
+        <div><h3>不保證排名</h3><p>沒有人保證得了。我承諾的是看資料、持續改，沒起色的時候會查、會跟你講實話。<a class="txt-link" href="/articles/seo-guaranteed-first-page/">為什麼不能保證</a></p></div>
+        <div><h3>交接是真的交接</h3><p>帳號、網域、網站資料、交接表都給你。你想自己接手，或換別人接手，都不用問我。<a class="txt-link" href="/qa/who-owns-the-website/">網站到底屬於誰</a></p></div>
+        <div><h3>不編數字</h3><p><a class="txt-link" href="/cases/">案例</a>放的都是已經上線的實站，點進去就是。還沒有的證據就寫還沒有。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contact">
+    <div class="wide contact">
+      <h2>聯絡我們</h2>
+      <ul class="contact-lines">
+        {contactLines.map((c) => <li><span>{c!.label}</span><a href={c!.href}>{c!.value}</a></li>)}
+        {LEGAL.phone && <li><span>電話</span><a href={`tel:${LEGAL.phone.replace(/[^0-9+]/g, "")}`}>{LEGAL.phone}</a></li>}
+      </ul>
+      <div class="contact-reg">
+        <p><strong>{LEGAL.company}</strong></p>
+        <p>統一編號 {LEGAL.taxId}</p>
+        <p>{LEGAL.address}</p>
+        <p class="small">Arthurs 是這家公司的服務品牌。這裡是辦公室，不是門市，來之前先約時間。</p>
+      </div>
+    </div>
+  </section>
+  <Closing cta="about" />
 </BaseLayout>

@@ -1,0 +1,6 @@
+---
+// 標題依標點分段，換行時不會斷在詞中間。輸出的文字與原標題完全相同，不多空白。
+interface Props { text: string }
+const parts = Astro.props.text.split(/(?<=[：，、？！。])(?!$|[」』）])/);
+---
+{parts.map((p) => <span class="nb">{p}</span>)}

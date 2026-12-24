@@ -1,0 +1,16 @@
+---
+// 內頁頁首：左邊標題、右邊說明，電腦上底部對齊。標題很長的文章與問答用 stack 改成上下排。
+// 插槽：crumbs 麵包屑、預設＝h1、side 說明、below 頁首底下整頁寬的內容。
+interface Props { stack?: boolean }
+const { stack = false } = Astro.props;
+---
+<section class:list={["head", stack && "head-stack"]}>
+  <div class="wide">
+    <p class="breadcrumb"><slot name="crumbs" /></p>
+    <div class="head-grid">
+      <div class="head-title"><slot /></div>
+      {Astro.slots.has("side") && <div class="head-side"><slot name="side" /></div>}
+    </div>
+  </div>
+  <slot name="below" />
+</section>
