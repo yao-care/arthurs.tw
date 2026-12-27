@@ -5,7 +5,7 @@
 // 案例限 site.ts 的 CASES；畫面只裁切與壓縮，不修圖。/cases/ 的小圖仍由 case-shots.mjs 產生。
 // 用法：node scripts/showcase-shots.mjs [只重拍的 name…]
 //
-// 欄位：kind 尺寸；width 改用別的視窗寬（等比例縮放）；scroll 往下捲幾 px；anchor＋offset 捲到某元素上方；element 只拍該元素；trim 選單下再多切幾 px；hide 拍之前先藏起來的元素（只用來藏本站自己的固定列，不藏別站內容）。
+// 欄位：kind 尺寸；width 改用別的視窗寬（等比例縮放）；scroll 往下捲幾 px；anchor＋offset 捲到某元素上方；element 只拍該元素；trim 選單下再多切幾 px；view 改用別的視窗高（首頁第一屏會跟著螢幕高度伸縮的站，設成「選單高＋trim＋裁切高」才不會切到底部的字）；hide 拍之前先藏起來的元素（只用來藏本站自己的固定列，不藏別站內容）。
 // kind＝stage／stage-m 是首頁第一屏的放大畫面，會切掉該站自己的選單列。
 import pw from "/mnt/yao-care/seo-ops/node_modules/playwright/index.js";
 import { createRequire } from "node:module";
@@ -33,7 +33,7 @@ for (const s of shots.filter((x) => !only.length || only.includes(x.name))) {
   const [w0, h0, dpr, out] = SIZE[s.kind];
   const w = s.width ?? w0, h = Math.round((h0 * w) / w0);
   const stage = s.kind.startsWith("stage");
-  const ctx = await browser.newContext({ viewport: { width: w, height: h + (stage ? 200 : 0) }, deviceScaleFactor: dpr, locale: "zh-TW" });
+  const ctx = await browser.newContext({ viewport: { width: w, height: s.view ?? h + (stage ? 200 : 0) }, deviceScaleFactor: dpr, locale: "zh-TW" });
   // 巡拍不得灌進各站的流量統計。
   await ctx.route(/google-analytics|googletagmanager|doubleclick|clarity\.ms|facebook\.net/, (r) => r.abort());
   const page = await ctx.newPage();

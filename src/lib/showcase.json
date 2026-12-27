@@ -3,6 +3,7 @@
     "name": "stage-folk",
     "slug": "folk",
     "url": "https://folk.tw/",
+    "view": 790,
     "kind": "stage",
     "alt": "神酷 folk 首頁，直排的農曆日期與查籤詩入口",
     "trim": 8
@@ -11,6 +12,7 @@
     "name": "stage-folk-m",
     "slug": "folk",
     "url": "https://folk.tw/",
+    "view": 509,
     "kind": "stage-m",
     "alt": "神酷 folk 首頁，直排的農曆日期與查籤詩入口",
     "trim": 8
